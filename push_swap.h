@@ -6,12 +6,15 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/06 08:25:10 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/07 04:24:55 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAT_FT
 # define PUSH_SWAT_FT
+
+# include "libft/libft.h"
+# include <stdlib.h>
 
 typedef struct s_stack
 {
@@ -36,5 +39,21 @@ typedef struct s_bench
 	int				rrr;
 	double			disorder;
 }					t_bench;
+
+// Stack
+t_stack				*stack_new(int value);
+void				stack_free(t_stack **stack);
+
+// Opirations
+void				ra(t_stack **a, t_bench *bench);
+void				rb(t_stack **b, t_bench *bench);
+void				rr(t_stack **a, t_stack **b, t_bench *bench);
+void				rra(t_stack **a, t_bench *bench);
+void				rrb(t_stack **b, t_bench *bench);
+void				rrr(t_stack **a, t_stack **b, t_bench *bench);
+
+// Helpers
+void				rotate_stack(t_stack **stack);
+void				reverse_rotate_stack(t_stack **stack);
 
 #endif
