@@ -43,12 +43,10 @@ int IsDuplicate(int *numbers, int num)
 int ValidInt(char **stack, int ac)
 {
 	int i;
-	int j;
 	int *numbers;
 	int num;
 
 	i = 0;
-	j = 0;
 	numbers = malloc((ac) * (sizeof(int)));
 	if (!numbers)
 		return (-1);

@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 02:37:00 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/06 23:49:25 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/07 03:23:22 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,8 +35,10 @@ void Parsing(t_stack **stack,char **av, int ac)
 	while (i < ac)
 	{
 		temp->next = StackNew(ft_atoi(av[i]));
+		temp->next->prev = temp;
 		temp = temp->next;
 		i++;
 	}
 	temp->next = NULL;
+	(*stack)->prev = temp;
 }

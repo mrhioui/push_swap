@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:02:43 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/06 23:31:48 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/07 04:51:02 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,7 +23,9 @@ typedef struct s_stack
 	int             value;
     int             rank;
     struct s_stack  *next;
+	struct s_stack	*prev;
 }  t_stack;
 void Parsing(t_stack **stack,char **av, int ac);
-
+void retateStack(t_stack **stack);
+void reverseRotateStack(t_stack **stack);
 # endif
