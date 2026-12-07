@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 23:02:43 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/05 02:10:18 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/06 23:31:48 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,11 +17,13 @@
 #include "libft/libft.h"
 #include "libft/ft_printf.h"
 #include <stdlib.h>
+int ValidParsing(char **av, int ac);
 typedef struct s_stack
 {
-    int             value;
+	int             value;
     int             rank;
     struct s_stack  *next;
 }  t_stack;
+void Parsing(t_stack **stack,char **av, int ac);
 
 # endif
