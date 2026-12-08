@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 13:21:19 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:25:45 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -64,6 +64,8 @@ void				rr(t_stack **a, t_stack **b, t_bench *bench);
 void				rra(t_stack **a, t_bench *bench);
 void				rrb(t_stack **b, t_bench *bench);
 void				rrr(t_stack **a, t_stack **b, t_bench *bench);
+void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench);
+void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench);
 
 // Helpers
 void				rotate_stack(t_stack **stack);

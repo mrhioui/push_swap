@@ -6,11 +6,11 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 13:14:20 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:19:35 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 void	swapStack(t_stack **stack)
 {

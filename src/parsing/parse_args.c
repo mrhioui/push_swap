@@ -6,11 +6,11 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 02:37:00 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 13:23:52 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:19:04 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 void	Parsing(t_stack **stack, char **av, int ac)
 {

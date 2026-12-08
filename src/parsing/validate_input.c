@@ -6,11 +6,11 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 20:36:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 13:14:48 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 14:19:29 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 int	IsInt(char *num)
 {
