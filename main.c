@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 04:04:01 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:51:59 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,8 +66,10 @@ int	main(int ac, char **av)
 	print_lst(head);
 	printf("rank : ");
 	print_rank(head);
-
+	sort_complex(&head, NULL, NULL);
+	
 	stack_free(&head);
+
 
 	return (0);
 }

@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 01:48:41 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 08:51:05 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,6 +45,11 @@ typedef struct s_bench
 t_stack				*stack_new(int value);
 void				stack_free(t_stack **stack);
 void				assign_ranks(t_stack *stack);
+int					stack_is_sorted(t_stack *stack);
+int					stack_size(t_stack *stack);
+
+// algorithms
+void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
 
 // Opirations
 void				ra(t_stack **a, t_bench *bench);
