@@ -3,66 +3,69 @@
 /*                                                        :::      ::::::::   */
 /*   ft_itoa.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 20:25:29 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 14:39:04 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:36 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/27 16:58:36 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	count_digits(long n)
+static size_t	nmb_len(long n)
 {
-	int	c;
+	size_t	cou;
 
-	c = 0;
-	if (n == 0)
-		return (1);
-	while (n != 0)
+	cou = 0;
+	if (n < 0)
+	{
+		cou++;
+		n *= -1;
+	}
+	else if (n == 0)
+	{
+		cou++;
+	}
+	while (n > 0)
 	{
 		n /= 10;
-		c++;
+		cou++;
 	}
-	return (c);
+	return (cou);
 }
 
-static void	copy(long nbr, int sign, char *res, int i)
+char	*ft_cnv(char *nmb, long n, size_t n_len)
 {
-	while (nbr != 0)
+	size_t	i;
+
+	i = n_len - 1;
+	if (n < 0)
 	{
+		n *= -1;
+		nmb[0] = '-';
+	}
+	else if (n == 0)
+	{
+		nmb[0] = '0';
+	}
+	while (n > 0)
+	{
+		nmb[i] = n % 10 + '0';
+		n /= 10;
 		i--;
-		res[i] = (nbr % 10) + '0';
-		nbr /= 10;
 	}
-	if (sign == -1)
-		res[0] = '-';
+	nmb[n_len] = 0;
+	return (nmb);
 }
 
-char	*ft_itoa(int n)
+char	*ft_itoa(long n)
 {
-	char	*res;
-	int		count;
-	int		sign;
-	long	nbr;
+	char	*nmb;
+	size_t	n_len;
 
-	nbr = n;
-	count = 0;
-	sign = 1;
-	if (nbr < 0)
-	{
-		sign = -1;
-		nbr *= -1;
-		count += 1;
-	}
-	count += count_digits(nbr);
-	res = malloc((count + 1) * sizeof(char));
-	if (res == NULL)
+	n_len = nmb_len(n);
+	nmb = malloc((n_len + 1) * (sizeof(char)));
+	if (nmb == NULL)
 		return (NULL);
-	if (nbr == 0)
-		res[0] = '0';
-	else
-		copy(nbr, sign, res, count);
-	res[count] = '\0';
-	return (res);
+	return (ft_cnv(nmb, (long)n, n_len));
 }

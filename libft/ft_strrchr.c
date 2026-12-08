@@ -3,25 +3,29 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strrchr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 20:29:15 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 16:33:36 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:52:23 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:27:31 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strrchr(char const *s, int c)
+char	*ft_strrchr(const char *s, int c)
 {
-	int	i;
+	int		i;
+	char	*last;
 
-	i = ft_strlen((char *)s);
-	while (i >= 0)
+	i = 0;
+	last = NULL;
+	while (s[i])
 	{
-		if (s[i] == (unsigned char)c)
-			return ((char *)&s[i]);
-		i--;
+		if (s[i] == (char)c)
+			last = ((char *)&s[i]);
+		i++;
 	}
-	return (NULL);
+	if (c == 0)
+		return ((char *)&s[i]);
+	return (last);
 }

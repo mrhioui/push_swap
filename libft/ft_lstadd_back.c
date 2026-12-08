@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstadd_back.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/15 16:52:22 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 14:36:06 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:40 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/02 20:40:27 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,17 +14,17 @@
 
 void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	t_list	*current;
+	t_list	*temp;
 
-	if (!lst || !new)
-		return ;
-	if (!*lst)
+	if (*lst == NULL)
 	{
 		*lst = new;
 		return ;
 	}
-	current = *lst;
-	while (current->next != NULL)
-		current = current->next;
-	current->next = new;
+	temp = *lst;
+	while (temp->next)
+	{
+		temp = temp->next;
+	}
+	temp->next = new;
 }

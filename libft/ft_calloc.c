@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_calloc.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 09:46:59 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 15:26:53 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:18 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/02 19:54:27 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,14 @@
 void	*ft_calloc(size_t nmemb, size_t size)
 {
 	void	*ptr;
-	size_t	total;
 
-	if (size != 0 && nmemb > SIZE_MAX / size)
+	if (size != 0 && nmemb > (size_t)-1 / size)
 		return (NULL);
-	total = nmemb * size;
-	ptr = malloc(total);
-	if (ptr == NULL)
+	if (nmemb == 0 || size == 0)
+		return (malloc(1));
+	ptr = malloc(nmemb * size);
+	if (!ptr)
 		return (NULL);
-	ft_bzero(ptr, total);
+	ft_bzero(ptr, nmemb * size);
 	return (ptr);
 }

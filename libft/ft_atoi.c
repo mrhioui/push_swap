@@ -3,32 +3,36 @@
 /*                                                        :::      ::::::::   */
 /*   ft_atoi.c                                          :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 11:07:25 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 13:53:20 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:12 by haghomar          #+#    #+#             */
+/*   Updated: 2026/12/08 02:15:25 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_atoi(char const *nptr)
+long	ft_atoi(const char *nptr)
 {
-	int	sign;
-	int	res;
+	int		i;
+	long	value;
+	long	sng;
 
-	sign = 1;
-	res = 0;
-	while (*nptr == ' ' || (*nptr >= 7 && *nptr <= 13))
-		nptr++;
-	if (*nptr == '-' || *nptr == '+')
+	i = 0;
+	sng = 0;
+	value = 0;
+	while ((nptr[i] >= 9 && nptr[i] <= 13) || nptr[i] == ' ')
+		i++;
+	if (nptr[i] == '-' || nptr[i] == '+')
 	{
-		if (*nptr == '-')
-			sign *= -1;
-		nptr++;
+		if (nptr[i] == '-')
+			sng = -1;
+		i++;
 	}
-	while (*nptr >= '0' && *nptr <= '9')
+	while (nptr[i] >= '0' && nptr[i] <= '9')
 	{
-		res = res * 10 + (*nptr - '0');
-		nptr++;
+		value = nptr[i] - '0' + (value * 10);
+		i++;
 	}
-	return (res * sign);
+	if (sng != 0)
+		return (sng * value);
+	return (value);
 }

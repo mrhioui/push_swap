@@ -3,36 +3,40 @@
 #                                                         :::      ::::::::    #
 #    Makefile                                           :+:      :+:    :+:    #
 #                                                     +:+ +:+         +:+      #
-#    By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+         #
+#    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
-#    Created: 2026/11/04 22:32:59 by haghomar          #+#    #+#              #
-#    Updated: 2026/11/04 22:54:04 by haghomar         ###   ########.fr        #
+#    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
+#    Updated: 2026/12/08 13:28:31 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = libft.a
+NAME = main.c
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror
-AR = ar
-ARFLAGS = rcs
 
-SRCS = $(wildcard ft_*.c)
-OBJS = $(SRCS:.c=.o)
+DIRLIBFT = libft
+LIBFT  = libft/libft.a
+OUT = ./push_swap
 
-all: $(NAME)
-
-$(NAME): $(OBJS)
-	$(AR) $(ARFLAGS) $(NAME) $(OBJS)
-
-%.o: %.c libft.h
-	$(CC) $(CFLAGS) -c $< -o $@
+SRCS = src/parsing/parse_args.c \
+		src/parsing/validate_input.c \
+		src/stack/stack_init_free.c.c \
+		src/stack/stack_utils.c \
+		src/operations/swap.c \
+		src/operations/reverse_retate.c \
+		src/operations/retate.c \
+		src/operations/push.c \
+		src/algorithms/sort_complex.c
+all :
+	${MAKE} -C ${DIRLIBFT}
+	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT}
 
 clean:
-	rm -f $(OBJS)
+	$(MAKE) -C $(DIRLIBFT) clean
 
 fclean: clean
-	rm -f $(NAME)
+	$(MAKE) -C $(DIRLIBFT) fclean
 
 re: fclean all
 

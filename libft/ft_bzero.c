@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_bzero.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 11:20:34 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 15:26:19 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:15 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:23:16 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,14 +14,14 @@
 
 void	ft_bzero(void *s, size_t n)
 {
-	size_t			i;
-	unsigned char	*ptr;
+	size_t	i;
 
-	ptr = (unsigned char *)s;
 	i = 0;
-	while (i < n)
+	if (s == NULL)
+		return ;
+	while (n > i)
 	{
-		ptr[i] = 0;
+		((char *)s)[i] = 0;
 		i++;
 	}
 }

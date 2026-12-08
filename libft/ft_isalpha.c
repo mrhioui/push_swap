@@ -3,16 +3,18 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isalpha.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 11:07:20 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/12 20:26:52 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:25 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/02 19:58:11 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isalpha(int c)
 {
-	if ((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z'))
-		return (1);
-	return (0);
+	if (!((c >= 'a' && c <= 'z') || (c >= 'A' && c <= 'Z')))
+	{
+		return (0);
+	}
+	return (1);
 }

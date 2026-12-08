@@ -3,23 +3,21 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlen.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 11:06:56 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 16:36:11 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:54:58 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/04 22:33:41 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlen(char const *str)
+size_t	ft_strlen(const char *s)
 {
-	size_t	i;
+	size_t	coun;
 
-	i = 0;
-	while (str[i] != '\0')
-	{
-		i++;
-	}
-	return (i);
+	coun = 0;
+	while (s[coun] != 0)
+		coun++;
+	return (coun);
 }

@@ -3,29 +3,32 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strlcpy.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 11:07:09 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 12:48:16 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:02 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:27:06 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-size_t	ft_strlcpy(char *dst, char const *src, size_t dstsize)
+size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
+	size_t	src_len;
 	size_t	i;
-	size_t	length;
 
-	length = ft_strlen(src);
-	if (dstsize == 0)
-		return (length);
+	src_len = 0;
 	i = 0;
-	while (i < (dstsize - 1) && src[i] != '\0')
+	while (src[src_len] != 0)
+		src_len++;
+	if (size != 0)
 	{
-		dst[i] = src[i];
-		i++;
+		while (src[i] && i < size - 1)
+		{
+			dst[i] = src[i];
+			i++;
+		}
+		dst[i] = 0;
 	}
-	dst[i] = '\0';
-	return (length);
+	return (src_len);
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_lstnew.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/13 20:36:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/14 18:59:29 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:59 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:08:23 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,9 +17,9 @@ t_list	*ft_lstnew(void *content)
 	t_list	*node;
 
 	node = malloc(sizeof(t_list));
-	if (!node)
+	if (node == NULL)
 		return (NULL);
-	node->content = content;
-	node->next = NULL;
+	(*node).content = content;
+	(*node).next = NULL;
 	return (node);
 }

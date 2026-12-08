@@ -3,33 +3,53 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strnstr.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 20:29:12 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 16:32:53 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:55:07 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/03 21:00:14 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-char	*ft_strnstr(char const *big, char const *little, size_t len)
+static void	ft_add_index(int *find, int index, int *i_l, size_t *i_b)
 {
-	size_t	i;
-	size_t	j;
+	*find = 0;
+	*i_b = index;
+	*i_l = 0;
+}
 
-	if (little[0] == '\0')
+static void	ft_set_index(int *find, int *index, int *i_l, size_t i_b)
+{
+	*find = 1;
+	*index = i_b;
+	(*i_l)++;
+}
+
+char	*ft_strnstr(const char *big, const char *little, size_t len)
+{
+	size_t	i_b;
+	int		i_l;
+	int		index;
+	int		find;
+
+	i_b = 0;
+	i_l = 0;
+	find = 0;
+	index = 0;
+	if (!(*little))
 		return ((char *)big);
-	i = 0;
-	while (big[i] != '\0' && i < len)
+	while (big[i_b] && little[i_l] && i_b < len)
 	{
-		j = 0;
-		while (little[j] != '\0' && i + j < len && big[i + j] == little[j])
-		{
-			j++;
-		}
-		if (little[j] == '\0')
-			return ((char *)&big[i]);
-		i++;
+		if (big[i_b] == little[i_l] && (!find))
+			ft_set_index(&find, &index, &i_l, i_b);
+		else if (big[i_b] != little[i_l] && find)
+			ft_add_index(&find, index, &i_l, &i_b);
+		else if (big[i_b] == little[i_l])
+			i_l++;
+		i_b++;
 	}
-	return (NULL);
+	if (little[i_l])
+		return (NULL);
+	return ((char *)&big[index]);
 }

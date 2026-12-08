@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memmove.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 18:12:59 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 15:33:36 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:54:19 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:29:08 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,27 +14,26 @@
 
 void	*ft_memmove(void *dest, const void *src, size_t n)
 {
-	size_t				i;
-	unsigned char		*d;
-	const unsigned char	*s;
+	char		*new_dest;
+	const char	*new_src;
+	size_t		i;
 
-	d = (unsigned char *)dest;
-	s = (const unsigned char *)src;
-	if (d > s)
+	i = 0;
+	new_dest = dest;
+	new_src = src;
+	if (dest > src)
 	{
-		i = n;
-		while (i > 0)
+		while (n > 0)
 		{
-			i--;
-			d[i] = s[i];
+			n--;
+			new_dest[n] = new_src[n];
 		}
 	}
 	else
 	{
-		i = 0;
 		while (i < n)
 		{
-			d[i] = s[i];
+			new_dest[i] = new_src[i];
 			i++;
 		}
 	}

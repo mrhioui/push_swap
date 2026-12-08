@@ -6,14 +6,16 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 08:51:05 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 13:21:19 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAT_FT
 # define PUSH_SWAT_FT
 
+# include "libft/ft_printf.h"
 # include "libft/libft.h"
+# include <stdio.h>
 # include <stdlib.h>
 
 typedef struct s_stack
@@ -47,6 +49,10 @@ void				stack_free(t_stack **stack);
 void				assign_ranks(t_stack *stack);
 int					stack_is_sorted(t_stack *stack);
 int					stack_size(t_stack *stack);
+
+// Parsing
+int					ValidParsing(char **av, int ac);
+void				Parsing(t_stack **stack, char **av, int ac);
 
 // algorithms
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);

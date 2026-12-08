@@ -3,85 +3,104 @@
 /*                                                        :::      ::::::::   */
 /*   ft_split.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 13:34:03 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 14:45:11 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:54:37 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:26:14 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static size_t	count_words(char const *s, char c)
+static size_t	ft_word_count(char const *s, char c)
 {
 	size_t	i;
-	int		check;
+	size_t	count;
 
 	i = 0;
-	check = 0;
-	while (*s)
+	count = 0;
+	while (s[i])
 	{
-		if (*s != c && check == 0)
-		{
-			check = 1;
+		while (s[i] == c && s[i])
 			i++;
-		}
-		else if (*s == c && check == 1)
-		{
-			check = 0;
-		}
-		s++;
+		if (s[i])
+			count++;
+		while (s[i] != c && s[i])
+			i++;
 	}
-	return (i);
+	return (count);
 }
 
-static size_t	find_end(char const *s, char c, size_t start, size_t len)
+static void	ft_free_split(char **arr, size_t count)
 {
-	while (start < len && s[start] != c)
-		start++;
-	return (start);
-}
+	size_t	i;
 
-static char	*get_word(char const *s, char c, size_t *start, size_t len)
-{
-	size_t	end;
-	size_t	word_start;
-
-	while (*start < len && s[*start] == c)
-		(*start)++;
-	word_start = *start;
-	end = find_end(s, c, word_start, len);
-	*start = end;
-	return (ft_substr(s, word_start, end - word_start));
-}
-
-static void	free_split(char **arr, size_t i)
-{
-	while (i > 0)
-		free(arr[--i]);
+	i = 0;
+	while (i < count)
+	{
+		free(arr[i]);
+		i++;
+	}
 	free(arr);
+}
+
+static char	*ft_get_word(char const *s, size_t start, size_t len)
+{
+	char	*word;
+	size_t	i;
+
+	word = malloc((len + 1) * sizeof(char));
+	if (!word)
+		return (NULL);
+	i = 0;
+	while (i < len)
+	{
+		word[i] = s[start + i];
+		i++;
+	}
+	word[i] = '\0';
+	return (word);
+}
+
+static char	**ft_split_words(char const *s, char c, char **arr)
+{
+	size_t	i;
+	size_t	j;
+	size_t	start;
+
+	i = 0;
+	j = 0;
+	if ((!s))
+		return (NULL);
+	while (s[i])
+	{
+		while (s[i] == c && s[i])
+			i++;
+		start = i;
+		while (s[i] != c && s[i])
+			i++;
+		if (i > start)
+		{
+			arr[j] = ft_get_word(s, start, i - start);
+			if (!arr[j])
+				return (ft_free_split(arr, j), NULL);
+			j++;
+		}
+	}
+	arr[j] = NULL;
+	return (arr);
 }
 
 char	**ft_split(char const *s, char c)
 {
 	char	**arr;
-	size_t	i;
-	size_t	start;
+	size_t	count;
 
 	if (!s)
 		return (NULL);
-	arr = malloc((count_words(s, c) + 1) * sizeof(*arr));
+	count = ft_word_count(s, c);
+	arr = malloc((count + 1) * sizeof(char *));
 	if (!arr)
 		return (NULL);
-	i = 0;
-	start = 0;
-	while (i < count_words(s, c))
-	{
-		arr[i] = get_word(s, c, &start, ft_strlen(s));
-		if (!arr[i])
-			return (free_split(arr, i), NULL);
-		i++;
-	}
-	arr[i] = NULL;
-	return (arr);
+	return (ft_split_words(s, c, arr));
 }

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcpy.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 20:27:24 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 15:30:17 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:54:16 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:39:29 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,21 @@
 
 void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	size_t			i;
-	unsigned char	*s;
-	unsigned char	*d;
+	char		*new_dest;
+	const char	*new_src;
+	size_t		i;
 
+	if (!dest)
+		return (NULL);
+	else if (!src)
+		return (dest);
+	new_dest = dest;
+	new_src = src;
 	i = 0;
-	s = (unsigned char *)src;
-	d = (unsigned char *)dest;
 	while (i < n)
 	{
-		*d = *s;
+		new_dest[i] = new_src[i];
 		i++;
-		d++;
-		s++;
 	}
 	return (dest);
 }

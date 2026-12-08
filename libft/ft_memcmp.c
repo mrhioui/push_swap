@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   ft_memcmp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 18:57:46 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 12:53:12 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:54:08 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:28:26 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,17 @@
 
 int	ft_memcmp(const void *s1, const void *s2, size_t n)
 {
+	unsigned char	*new_s1;
+	unsigned char	*new_s2;
 	size_t			i;
-	unsigned char	*ptr1;
-	unsigned char	*ptr2;
 
 	i = 0;
-	ptr1 = (unsigned char *)s1;
-	ptr2 = (unsigned char *)s2;
-	if (n == 0)
-		return (0);
+	new_s1 = (unsigned char *)s1;
+	new_s2 = (unsigned char *)s2;
 	while (i < n)
 	{
-		if (ptr1[i] != ptr2[i])
-			return (ptr1[i] - ptr2[i]);
+		if (new_s1[i] != new_s2[i])
+			return (new_s1[i] - new_s2[i]);
 		i++;
 	}
 	return (0);

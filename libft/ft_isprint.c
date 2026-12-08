@@ -3,16 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   ft_isprint.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/11 11:07:11 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/13 15:28:01 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:53:33 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:36:42 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 int	ft_isprint(int c)
 {
-	if (c >= 32 && c <= 126)
+	if ((c >= 32) && (c <= 126))
 		return (1);
 	return (0);
 }

@@ -3,51 +3,70 @@
 /*                                                        :::      ::::::::   */
 /*   ft_strtrim.c                                       :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
-/*   Created: 2026/11/12 12:11:45 by morhioui          #+#    #+#             */
-/*   Updated: 2026/11/16 11:55:03 by morhioui         ###   ########.fr       */
+/*   Created: 2026/10/30 18:55:13 by haghomar          #+#    #+#             */
+/*   Updated: 2026/11/07 16:28:05 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
 
-static int	is_inset(char c, char const *set)
+static char	*ft_set_str(char const *s1, size_t i, size_t s_len)
 {
-	while (*set)
+	char	*str;
+	size_t	in;
+
+	in = 0;
+	str = malloc((s_len - i + 1) * (sizeof(char)));
+	if (!str)
+		return (NULL);
+	while (i < s_len)
 	{
-		if (c == *set)
+		str[in] = s1[i];
+		in++;
+		i++;
+	}
+	str[in] = 0;
+	return (str);
+}
+
+static int	ft_check_char(const char character, char const *set)
+{
+	int	i;
+
+	i = 0;
+	while (set[i])
+	{
+		if (set[i] == character)
 			return (1);
-		set++;
+		i++;
 	}
 	return (0);
 }
 
 char	*ft_strtrim(char const *s1, char const *set)
 {
-	size_t	start;
-	size_t	end;
 	size_t	i;
-	char	*res;
+	size_t	s_len;
 
-	if (!s1 || !set)
-		return (NULL);
-	start = 0;
-	end = ft_strlen(s1);
-	while (end > start && is_inset(s1[start], set))
-		start++;
-	while (end > start && is_inset(s1[end - 1], set))
-		end--;
-	res = malloc(end - start + 1);
-	if (res == NULL)
+	if ((!s1) || (!set))
 		return (NULL);
 	i = 0;
-	while (start < end)
+	s_len = ft_strlen(s1);
+	while (s1[i])
 	{
-		res[i] = s1[start];
-		i++;
-		start++;
+		if (ft_check_char(s1[i], set))
+			i++;
+		else
+			break ;
 	}
-	res[i] = '\0';
-	return (res);
+	while (s_len > i)
+	{
+		if (ft_check_char(s1[s_len - 1], set))
+			s_len--;
+		else
+			break ;
+	}
+	return (ft_set_str(s1, i, s_len));
 }
