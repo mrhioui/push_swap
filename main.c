@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 08:51:59 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 12:53:22 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -39,6 +39,7 @@ void	print_rank(t_stack *head)
 int	main(int ac, char **av)
 {
 	t_stack *node;
+	t_stack *node2;
 	t_stack *head;
 	if (ac < 2)
 	{
@@ -55,6 +56,8 @@ int	main(int ac, char **av)
 		i++;
 	}
 
+	node = stack_new(ft_atoi(av[1]));
+
 	assign_ranks(head);
 
 	// print_lst(head);
@@ -66,10 +69,11 @@ int	main(int ac, char **av)
 	print_lst(head);
 	printf("rank : ");
 	print_rank(head);
-	sort_complex(&head, NULL, NULL);
-	
-	stack_free(&head);
+	sort_complex(&head, &node2, NULL);
+	printf("sorted stack : ");
+	print_lst(head);
 
+	stack_free(&head);
 
 	return (0);
 }
