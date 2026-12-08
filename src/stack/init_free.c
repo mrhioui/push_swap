@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:05:00 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/07 05:03:40 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/07 22:51:15 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,6 +22,7 @@ t_stack	*stack_new(int value)
 	node->value = value;
 	node->rank = -1;
 	node->next = NULL;
+	node->prev = NULL;
 	return (node);
 }
 

@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/07 04:24:55 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 01:48:41 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,6 +21,7 @@ typedef struct s_stack
 	int				value;
 	int				rank;
 	struct s_stack	*next;
+	struct s_stack	*prev;
 }					t_stack;
 
 typedef struct s_bench
@@ -43,6 +44,7 @@ typedef struct s_bench
 // Stack
 t_stack				*stack_new(int value);
 void				stack_free(t_stack **stack);
+void				assign_ranks(t_stack *stack);
 
 // Opirations
 void				ra(t_stack **a, t_bench *bench);
