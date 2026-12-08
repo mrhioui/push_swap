@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/07 04:58:49 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:25:28 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,4 +23,23 @@ void retateStack(t_stack **stack)
 	(*stack)->prev->next = (*stack);
 	(*stack) = (*stack)->next;
 	TFstack->next = NULL;
+}
+
+void ra(t_stack **stackA)
+{
+	retateStack(stackA);
+	ft_printf("%s\n","ra");
+}
+
+void rb(t_stack **stackB)
+{
+	retateStack(stackB);
+	ft_printf("%s\n","rb");
+}
+
+void rr(t_stack **stackA, t_stack **stackB)
+{
+	retateStack(stackA);
+	retateStack(stackB);
+	ft_printf("%s\n","rr");
 }

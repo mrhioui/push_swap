@@ -6,15 +6,15 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:53:12 by haghomar          #+#    #+#             */
-/*   Updated: 2026/11/02 18:20:40 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/08 02:15:25 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-int	ft_atoi(const char *nptr)
+long	ft_atoi(const char *nptr)
 {
-	int	i;
-	int	value;
-	int	sng;
+	int		i;
+	long	value;
+	long	sng;
 
 	i = 0;
 	sng = 0;
