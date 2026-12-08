@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/07 06:02:25 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/08 04:04:01 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,6 +17,18 @@ void	print_lst(t_stack *head)
 	while (head)
 	{
 		printf("%d", head->value);
+		if (head->next != NULL)
+			printf(" >> ");
+		head = head->next;
+	}
+	printf("\n");
+}
+
+void	print_rank(t_stack *head)
+{
+	while (head)
+	{
+		printf("%d", head->rank);
 		if (head->next != NULL)
 			printf(" >> ");
 		head = head->next;
@@ -43,12 +55,17 @@ int	main(int ac, char **av)
 		i++;
 	}
 
+	assign_ranks(head);
+
+	// print_lst(head);
+	// ra(&head, NULL);
+	// print_lst(head);
+	// rra(&head, NULL);
+	// printf("\n");
+	printf("stack : ");
 	print_lst(head);
-	ra(&head, NULL);
-	print_lst(head);
-	rra(&head, NULL);
-	printf("\n");
-	print_lst(head);
+	printf("rank : ");
+	print_rank(head);
 
 	stack_free(&head);
 
