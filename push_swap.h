@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 12:37:56 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 16:35:30 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,6 +56,8 @@ void				Parsing(t_stack **stack, char **av, int ac);
 
 // algorithms
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
+double				compute_disorder(t_stack *a);
+void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench);
 
 // Opirations
 void				ra(t_stack **a, t_bench *bench);

@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 12:48:38 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 14:05:04 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,17 +53,19 @@ t_stack	*stack_init(char **av, int size)
 
 int	main(int ac, char **av)
 {
-	t_stack *head;
+	t_stack *stack1;
+	t_stack *stack2;
 
 	if (ac < 2)
 		return (1);
-	head = stack_init(av, ac - 1);
-	if (!head)
+	stack1 = stack_init(av, ac - 1);
+	if (!stack1)
 		return (1);
+	stack2 = NULL;
 
-	print_lst(head);
-	sa(&head, NULL);
-	print_lst(head);
+	print_lst(stack1);
+	sort_complex(&stack1,&stack2,NULL);
+	print_lst(stack1);
 
 	return (0);
 }
