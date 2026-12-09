@@ -6,11 +6,11 @@
 #    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/08 14:29:05 by morhioui         ###   ########.fr        #
+#    Updated: 2026/12/09 10:09:28 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
-NAME = main.c
+NAME = src/main.c
 
 CC = cc
 CFLAGS = -Wall -Wextra -Werror

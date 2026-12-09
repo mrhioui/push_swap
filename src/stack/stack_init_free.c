@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   init_free.c                                        :+:      :+:    :+:   */
+/*   stack_init_free.c                                  :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:05:00 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/07 22:51:15 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:39:23 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,19 +26,14 @@ t_stack	*stack_new(int value)
 	return (node);
 }
 
-void	stack_free(t_stack **stack)
+void	stack_free(t_stack *stack)
 {
-	t_stack	*current;
-	t_stack	*next;
+	t_stack	*tmp;
 
-	if (!stack)
-		return ;
-	current = *stack;
-	while (current)
+	while (stack)
 	{
-		next = current->next;
-		free(current);
-		current = next;
+		tmp = stack->next;
+		free(stack);
+		stack = tmp;
 	}
-	*stack = NULL;
 }

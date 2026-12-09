@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 14:25:45 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 12:37:56 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -45,7 +45,7 @@ typedef struct s_bench
 
 // Stack
 t_stack				*stack_new(int value);
-void				stack_free(t_stack **stack);
+void				stack_free(t_stack *stack);
 void				assign_ranks(t_stack *stack);
 int					stack_is_sorted(t_stack *stack);
 int					stack_size(t_stack *stack);
@@ -66,9 +66,11 @@ void				rrb(t_stack **b, t_bench *bench);
 void				rrr(t_stack **a, t_stack **b, t_bench *bench);
 void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench);
 void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench);
+void				sa(t_stack **stackA, t_bench *bench);
+void				sb(t_stack **stackb, t_bench *bench);
+void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench);
 
 // Helpers
 void				rotate_stack(t_stack **stack);
 void				reverse_rotate_stack(t_stack **stack);
-
 #endif

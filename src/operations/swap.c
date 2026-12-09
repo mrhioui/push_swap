@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 14:19:35 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:10:31 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,26 +20,44 @@ void	swapStack(t_stack **stack)
 	{
 		return ;
 	}
+	// TODO:swapStack crashes on a one-node stack and swaps value without rank
 	valueA = (*stack)->value;
 	(*stack)->value = (*stack)->next->value;
 	(*stack)->next->value = valueA;
 }
 
-void	sa(t_stack **stackA)
+// TODO: still print/count even if no swap occurred
+void	sa(t_stack **stackA, t_bench *bench)
 {
 	swapStack(stackA);
+	if (bench)
+	{
+		bench->sa++;
+		bench->total++;
+	}
 	ft_printf("%s\n", "sa");
 }
 
-void	sb(t_stack **stackB)
+// TODO: still print/count even if no swap occurred
+void	sb(t_stack **stackB, t_bench *bench)
 {
 	swapStack(stackB);
+	if (bench)
+	{
+		bench->sb++;
+		bench->total++;
+	}
 	ft_printf("%s\n", "sb");
 }
 
-void	ss(t_stack **stackA, t_stack **stackB)
+void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
 	swapStack(stackA);
 	swapStack(stackB);
+	if (bench)
+	{
+		bench->ss++;
+		bench->total++;
+	}
 	ft_printf("%s\n", "ss");
 }

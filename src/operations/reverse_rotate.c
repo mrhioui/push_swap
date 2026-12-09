@@ -1,12 +1,12 @@
 /* ************************************************************************** */
 /*                                                                            */
 /*                                                        :::      ::::::::   */
-/*   reverse_retate.c                                   :+:      :+:    :+:   */
+/*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 14:25:45 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 13:05:42 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,10 +40,21 @@ void	rrb(t_stack **b, t_bench *bench)
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
+	int	rotated;
+
+	rotated = 0;
+	if (a && *a && (*a)->next)
+	{
+		reverse_rotate_stack(a);
+		rotated = 1;
+	}
+	if (b && *b && (*b)->next)
+	{
+		reverse_rotate_stack(b);
+		rotated = 1;
+	}
+	if (!rotated)
 		return ;
-	reverse_rotate_stack(a);
-	reverse_rotate_stack(b);
 	if (bench)
 	{
 		bench->rrr++;
