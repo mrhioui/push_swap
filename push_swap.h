@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 16:35:30 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 18:03:50 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -41,6 +41,7 @@ typedef struct s_bench
 	int				rrb;
 	int				rrr;
 	double			disorder;
+	char			stategy;
 }					t_bench;
 
 // Stack

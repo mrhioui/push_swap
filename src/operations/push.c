@@ -6,34 +6,28 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/09 13:05:23 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:52:33 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	push_stack(t_stack **Fstack, t_stack **Sstack)
+// TODO: Move the top node from Sstack to the top of Fstack, updating both
+// stacks' links and handling empty stacks safely.
+void	pushStack(t_stack **Fstack, t_stack **Sstack)
 {
-	t_stack	*node;
-
-	if (!Fstack || !Sstack || !*Sstack)
+	if (*Sstack == NULL)
+	{
 		return ;
-	node = *Sstack;
-	*Sstack = node->next;
-	if (*Sstack)
-		(*Sstack)->prev = NULL;
-	node->prev = NULL;
-	node->next = *Fstack;
-	if (*Fstack)
-		(*Fstack)->prev = node;
-	*Fstack = node;
+	}
+	(*Fstack)->value = (*Sstack)->value;
 }
 
+// TODO: Push the top node of stackB onto stackA; print and count pa only
+// when a node was moved.
 void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
-	if (!stackA || !stackB || !*stackB)
-		return ;
-	push_stack(stackA, stackB);
+	pushStack(stackA, stackB);
 	if (bench)
 	{
 		bench->pa++;
@@ -42,11 +36,11 @@ void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench)
 	ft_printf("%s\n", "pa");
 }
 
+// TODO: Push the top node of stackA onto stackB; print and count pb only
+// when a node was moved.
 void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
-	if (!stackA || !stackB || !*stackA)
-		return ;
-	push_stack(stackB, stackA);
+	pushStack(stackA, stackB);
 	if (bench)
 	{
 		bench->pb++;

@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/09 13:10:31 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/09 17:49:52 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -50,6 +50,7 @@ void	sb(t_stack **stackB, t_bench *bench)
 	ft_printf("%s\n", "sb");
 }
 
+// TODO: still print/count even if no swap occurred
 void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
 	swapStack(stackA);
