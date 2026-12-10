@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 14:05:04 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/10 10:39:18 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,39 +14,63 @@
 
 void	print_lst(t_stack *head)
 {
-	while (head)
+	t_stack	*current;
+
+	if (!head)
 	{
-		printf("value : %d rank : %d", head->value, head->rank);
-		if (head->next != NULL)
-			printf(" >> ");
-		head = head->next;
+		printf("(empty)\n");
+		return ;
 	}
+	current = head;
+	do
+	{
+		printf("value: %d next: ", current->value);
+		if (current->next)
+			printf("%d", current->next->value);
+		else
+			printf("NULL");
+		printf(" prev: ");
+		if (current->prev)
+			printf("%d", current->prev->value);
+		else
+			printf("NULL");
+		printf("\n");
+		current = current->next;
+	} while (current && current != head);
 	printf("\n");
+}
+
+static int	append_node(t_stack **head, t_stack **tail, int value)
+{
+	t_stack	*node;
+
+	node = stack_new(value);
+	if (!node)
+		return (0);
+	node->prev = *tail;
+	if (*tail)
+		(*tail)->next = node;
+	else
+		*head = node;
+	*tail = node;
+	return (1);
 }
 
 t_stack	*stack_init(char **av, int size)
 {
 	t_stack	*head;
-	t_stack	*node;
-	t_stack	*new_node;
+	t_stack	*tail;
 	int		i;
 
 	head = NULL;
-	node = NULL;
+	tail = NULL;
 	i = 1;
-	while (i <= size)
-	{
-		new_node = stack_new(ft_atoi(av[i]));
-		if (!new_node)
-			return (stack_free(head), NULL);
-		new_node->prev = node;
-		if (!head)
-			head = new_node;
-		else
-			node->next = new_node;
-		node = new_node;
+	while (i <= size && append_node(&head, &tail, ft_atoi(av[i])))
 		i++;
-	}
+	if (i <= size)
+		return (stack_free(head), NULL);
+	if (head)
+		(tail->next = head, head->prev = tail);
 	assign_ranks(head);
 	return (head);
 }
@@ -63,8 +87,8 @@ int	main(int ac, char **av)
 		return (1);
 	stack2 = NULL;
 
-	print_lst(stack1);
-	sort_complex(&stack1,&stack2,NULL);
+	// print_lst(stack1);
+	sort_complex(&stack1, &stack2, NULL);
 	print_lst(stack1);
 
 	return (0);

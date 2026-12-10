@@ -16,34 +16,33 @@ double	compute_disorder(t_stack *a)
 {
 	int	mistakes;
 	int	total_pairs;
+	int	size;
+	int	i;
 
-	if (!a || stack_size(a) < 2)
+	size = stack_size(a);
+	if (size < 2)
 		return (0.0);
 	mistakes = 0;
-	total_pairs = 0;
-	while (a && a->next)
+	total_pairs = size - 1;
+	i = 0;
+	while (i < total_pairs)
 	{
-		total_pairs++;
 		if (a->rank > a->next->rank)
 			mistakes++;
 		a = a->next;
+		i++;
 	}
 	return ((double)mistakes / total_pairs);
 }
 
 void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!a || !*a || !b || stack_is_sorted(a))
+	double	disorder;
+
+	if (!a || !*a || !b || stack_is_sorted(*a))
 		return ;
-	bench->disorder = compute_disorder(*a);
-	if (bench->disorder < 0.2)
-	{
-		/* sort_simple */
-	}
-	else if (bench->disorder < 0.5)
-	{
-		/* sort_medium */
-	}
-	else
-		sort_complex(a, b, bench);
+	disorder = compute_disorder(*a);
+	if (bench)
+		bench->disorder = disorder;
+	sort_complex(a, b, bench);
 }

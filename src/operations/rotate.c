@@ -14,7 +14,7 @@
 
 void	ra(t_stack **a, t_bench *bench)
 {
-	if (!a || !*a || !(*a)->next)
+	if (!a || !*a || !(*a)->next || (*a)->next == *a)
 		return ;
 	rotate_stack(a);
 	if (bench)
@@ -27,7 +27,7 @@ void	ra(t_stack **a, t_bench *bench)
 
 void	rb(t_stack **b, t_bench *bench)
 {
-	if (!b || !*b || !(*b)->next)
+	if (!b || !*b || !(*b)->next || (*b)->next == *b)
 		return ;
 	rotate_stack(b);
 	if (bench)
@@ -43,12 +43,12 @@ void	rr(t_stack **a, t_stack **b, t_bench *bench)
 	int	rotated;
 
 	rotated = 0;
-	if (a && *a && (*a)->next)
+	if (a && *a && (*a)->next && (*a)->next != *a)
 	{
 		rotate_stack(a);
 		rotated = 1;
 	}
-	if (b && *b && (*b)->next)
+	if (b && *b && (*b)->next && (*b)->next != *b)
 	{
 		rotate_stack(b);
 		rotated = 1;
