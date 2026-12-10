@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/10 02:09:21 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/10 03:34:23 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -19,8 +19,13 @@ void	pushStack(t_stack **Fstack, t_stack **Sstack)
 	if (*Fstack == NULL )
 		return ;
 	newNode = *Fstack;
-	(*Fstack)->next->prev = (*Fstack)->prev;
-	*Fstack = (*Fstack)->next;
+	if ((*Fstack)->next==NULL)
+		*Fstack=NULL;
+	else
+	{	
+		(*Fstack)->next->prev = (*Fstack)->prev;
+		*Fstack = (*Fstack)->next;
+	}
 	if (*Sstack == NULL )
 	{
 		*Sstack = newNode;
@@ -40,7 +45,7 @@ void	pa(t_stack **stackA, t_stack **stackB)
 {
 	if (*stackB == NULL )
 		return ;
-	pushStack(stackA, stackB);
+	pushStack(stackB, stackA);
 	ft_printf("%s\n", "pa");
 }
 
@@ -48,6 +53,6 @@ void	pb(t_stack **stackA, t_stack **stackB)
 {
 	if (*stackA == NULL )
 		return ;
-	pushStack(stackB, stackA);
+	pushStack(stackA, stackB);
 	ft_printf("%s\n", "pb");
 }
