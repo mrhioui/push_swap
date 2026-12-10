@@ -3,14 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   validate_input.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 20:36:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 13:14:48 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/10 00:32:19 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 int	IsInt(char *num)
 {
@@ -132,6 +132,7 @@ int	ValidParsing(char **av, int ac)
 	}
 	return (0);
 }
+
 
 // void Parse(char **av,int ac)
 // {

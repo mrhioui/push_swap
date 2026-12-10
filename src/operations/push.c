@@ -3,32 +3,51 @@
 /*                                                        :::      ::::::::   */
 /*   push.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 13:14:29 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/10 02:09:21 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "../push_swap.h"
+#include "../../push_swap.h"
 
 void	pushStack(t_stack **Fstack, t_stack **Sstack)
 {
-	if (*Sstack == NULL)
-	{
+	t_stack *newNode;
+	
+	if (*Fstack == NULL )
 		return ;
+	newNode = *Fstack;
+	(*Fstack)->next->prev = (*Fstack)->prev;
+	*Fstack = (*Fstack)->next;
+	if (*Sstack == NULL )
+	{
+		*Sstack = newNode;
+		(*Sstack)->next=NULL;
+		(*Sstack)->prev=NULL;
 	}
-	(*Fstack)->value = (*Sstack)->value;
+	else
+	{	
+		newNode->prev = (*Sstack)->prev;
+		newNode->next=(*Sstack);
+		(*Sstack)->prev = newNode;
+		*Sstack = newNode;
+	}
 }
 
 void	pa(t_stack **stackA, t_stack **stackB)
 {
+	if (*stackB == NULL )
+		return ;
 	pushStack(stackA, stackB);
 	ft_printf("%s\n", "pa");
 }
 
 void	pb(t_stack **stackA, t_stack **stackB)
 {
-	pushStack(stackA, stackB);
+	if (*stackA == NULL )
+		return ;
+	pushStack(stackB, stackA);
 	ft_printf("%s\n", "pb");
 }
