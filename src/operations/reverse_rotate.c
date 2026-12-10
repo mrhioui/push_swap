@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 13:05:42 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/10 11:16:50 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	rra(t_stack **a, t_bench *bench)
 {
-	if (!a || !*a || !(*a)->next)
+	if (!a || !*a || !(*a)->next || (*a)->next == *a)
 		return ;
 	reverse_rotate_stack(a);
 	if (bench)
@@ -27,7 +27,7 @@ void	rra(t_stack **a, t_bench *bench)
 
 void	rrb(t_stack **b, t_bench *bench)
 {
-	if (!b || !*b || !(*b)->next)
+	if (!b || !*b || !(*b)->next || (*b)->next == *b)
 		return ;
 	reverse_rotate_stack(b);
 	if (bench)
@@ -43,12 +43,12 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 	int	rotated;
 
 	rotated = 0;
-	if (a && *a && (*a)->next)
+	if (a && *a && (*a)->next && (*a)->next != *a)
 	{
 		reverse_rotate_stack(a);
 		rotated = 1;
 	}
-	if (b && *b && (*b)->next)
+	if (b && *b && (*b)->next && (*b)->next != *b)
 	{
 		reverse_rotate_stack(b);
 		rotated = 1;
