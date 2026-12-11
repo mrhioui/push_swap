@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 02:37:00 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/09 22:58:01 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/11 03:48:21 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,19 +14,22 @@
 
 void	Parsing(t_stack **stack, char **av, int ac)
 {
-	int		i;
 	t_stack	*temp;
-	int rank;
+	int		i;
 	
-	rank = 1;
 	i = 0;
 	temp = stack_new(ft_atoi(av[i++]));
-	temp->rank = rank++;
+	if (!temp)
+		return;
 	*stack = temp;
 	while (i < ac)
 	{
 		temp->next = stack_new(ft_atoi(av[i]));
-		temp->next->rank = rank++;
+		if (!temp->next)
+		{
+			stack_free(stack);
+			return;
+		}
 		temp->next->prev = temp;
 		temp = temp->next;
 		i++;
@@ -34,4 +37,28 @@ void	Parsing(t_stack **stack, char **av, int ac)
 	temp->next = NULL;
 	if (ac>1)	
 		(*stack)->prev = temp;
+	
+	set_rank(*stack);
+}
+
+void set_rank(t_stack *stack)
+{
+    t_stack *temp;
+    t_stack *first;
+    int rank;
+    
+    first = stack;
+    while (stack)
+    {
+        rank = 0 ;
+        temp = first;
+        while (temp)
+        {
+            if (stack->value > temp->value)
+                rank++;
+            temp = temp->next;
+        }
+        stack->rank=rank;
+        stack = stack->next;
+    }
 }
