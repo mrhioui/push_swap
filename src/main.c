@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/10 10:39:18 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/12 22:19:17 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,56 +40,26 @@ void	print_lst(t_stack *head)
 	printf("\n");
 }
 
-static int	append_node(t_stack **head, t_stack **tail, int value)
-{
-	t_stack	*node;
-
-	node = stack_new(value);
-	if (!node)
-		return (0);
-	node->prev = *tail;
-	if (*tail)
-		(*tail)->next = node;
-	else
-		*head = node;
-	*tail = node;
-	return (1);
-}
-
-t_stack	*stack_init(char **av, int size)
-{
-	t_stack	*head;
-	t_stack	*tail;
-	int		i;
-
-	head = NULL;
-	tail = NULL;
-	i = 1;
-	while (i <= size && append_node(&head, &tail, ft_atoi(av[i])))
-		i++;
-	if (i <= size)
-		return (stack_free(head), NULL);
-	if (head)
-		(tail->next = head, head->prev = tail);
-	assign_ranks(head);
-	return (head);
-}
-
 int	main(int ac, char **av)
 {
-	t_stack *stack1;
-	t_stack *stack2;
+	t_flags	*flags;
+	int		*numbers;
+	int		count;
+	t_stack	*stack_a;
 
 	if (ac < 2)
 		return (1);
-	stack1 = stack_init(av, ac - 1);
-	if (!stack1)
-		return (1);
-	stack2 = NULL;
-
-	// print_lst(stack1);
-	sort_complex(&stack1, &stack2, NULL);
-	print_lst(stack1);
-
+	flags = NULL;
+	numbers = NULL;
+	count = parsing(av, ac, &numbers, &flags);
+	if (!count)
+		return (ft_printf("Error\n"), 1);
+	stack_a = stack_init(numbers, count);
+	if (!stack_a)
+		return (free(numbers), free(flags), ft_printf("Error\n"), 1);
+	print_lst(stack_a);
+	free(numbers);
+	free(flags);
+	stack_free(stack_a);
 	return (0);
 }

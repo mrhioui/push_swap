@@ -6,7 +6,7 @@
 #    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/09 10:09:28 by morhioui         ###   ########.fr        #
+#    Updated: 2026/12/12 21:37:50 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,8 +19,7 @@ DIRLIBFT = libft
 LIBFT  = libft/libft.a
 OUT = ./push_swap
 
-SRCS = src/parsing/parse_args.c \
-		src/parsing/validate_input.c \
+SRCS = 	src/parsing/validate_input.c \
 		src/stack/stack_init_free.c\
 		src/stack/stack_utils.c \
 		src/operations/swap.c \

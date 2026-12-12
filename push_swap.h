@@ -6,15 +6,16 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 18:03:50 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/12 22:19:07 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#ifndef PUSH_SWAT_FT
-# define PUSH_SWAT_FT
+#ifndef PUSH_SWAP_H
+# define PUSH_SWAP_H
 
 # include "libft/ft_printf.h"
 # include "libft/libft.h"
+# include <limits.h>
 # include <stdio.h>
 # include <stdlib.h>
 
@@ -25,6 +26,15 @@ typedef struct s_stack
 	struct s_stack	*next;
 	struct s_stack	*prev;
 }					t_stack;
+
+typedef struct s_flags
+{
+	int				bench;
+	int				simple;
+	int				medium;
+	int				complex;
+	int				adaptive;
+}					t_flags;
 
 typedef struct s_bench
 {
@@ -45,15 +55,14 @@ typedef struct s_bench
 }					t_bench;
 
 // Stack
-t_stack				*stack_new(int value);
+t_stack				*stack_init(int *numbers, int count);
 void				stack_free(t_stack *stack);
 void				assign_ranks(t_stack *stack);
 int					stack_is_sorted(t_stack *stack);
 int					stack_size(t_stack *stack);
 
 // Parsing
-int					ValidParsing(char **av, int ac);
-void				Parsing(t_stack **stack, char **av, int ac);
+int					parsing(char **av, int ac, int **numbers, t_flags **flags);
 
 // algorithms
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
