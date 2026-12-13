@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/09 17:52:33 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/13 23:42:56 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,7 +33,8 @@ void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench)
 		bench->pa++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "pa");
+	else
+		ft_printf("%s\n", "pa");
 }
 
 // TODO: Push the top node of stackA onto stackB; print and count pb only
@@ -46,5 +47,6 @@ void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench)
 		bench->pb++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "pb");
+	else
+		ft_printf("%s\n", "pb");
 }

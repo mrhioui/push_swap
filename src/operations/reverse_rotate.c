@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/10 11:16:50 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/13 23:43:30 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,8 @@ void	rra(t_stack **a, t_bench *bench)
 		bench->rra++;
 		bench->total++;
 	}
-	write(1, "rra\n", 3);
+	else
+		write(1, "rra\n", 3);
 }
 
 void	rrb(t_stack **b, t_bench *bench)
@@ -35,7 +36,8 @@ void	rrb(t_stack **b, t_bench *bench)
 		bench->rrb++;
 		bench->total++;
 	}
-	write(1, "rrb\n", 3);
+	else
+		write(1, "rrb\n", 3);
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
@@ -60,5 +62,6 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 		bench->rrr++;
 		bench->total++;
 	}
-	write(1, "rrr\n", 3);
+	else
+		write(1, "rrr\n", 3);
 }

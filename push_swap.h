@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/12 22:19:07 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/13 23:44:34 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -85,4 +85,7 @@ void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench);
 // Helpers
 void				rotate_stack(t_stack **stack);
 void				reverse_rotate_stack(t_stack **stack);
+
+void				print_benchmark(t_bench *bench);
+
 #endif

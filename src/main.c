@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/12 22:19:17 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/13 23:46:54 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,12 +40,32 @@ void	print_lst(t_stack *head)
 	printf("\n");
 }
 
+void	bench_init(t_bench *bench)
+{
+	bench->total = 0;
+	bench->sa = 0;
+	bench->sb = 0;
+	bench->ss = 0;
+	bench->pa = 0;
+	bench->pb = 0;
+	bench->ra = 0;
+	bench->rb = 0;
+	bench->rr = 0;
+	bench->rra = 0;
+	bench->rrb = 0;
+	bench->rrr = 0;
+	bench->disorder = 0.0;
+	bench->stategy = '\0';
+}
+
 int	main(int ac, char **av)
 {
 	t_flags	*flags;
+	t_bench	*bench;
 	int		*numbers;
 	int		count;
 	t_stack	*stack_a;
+	t_stack	*stack_b;
 
 	if (ac < 2)
 		return (1);
@@ -54,12 +74,21 @@ int	main(int ac, char **av)
 	count = parsing(av, ac, &numbers, &flags);
 	if (!count)
 		return (ft_printf("Error\n"), 1);
+	bench = malloc(sizeof(t_bench));
+	if (!bench)
+		return (free(numbers), free(flags), ft_printf("Error\n"), 1);
+	bench_init(bench);
 	stack_a = stack_init(numbers, count);
+	stack_b = NULL;
 	if (!stack_a)
 		return (free(numbers), free(flags), ft_printf("Error\n"), 1);
-	print_lst(stack_a);
+	sort_complex(&stack_a, &stack_b, NULL);
+	// if (bench)
+	// 	print_benchmark(bench);
 	free(numbers);
 	free(flags);
+	free(bench);
 	stack_free(stack_a);
+	stack_free(stack_b);
 	return (0);
 }
