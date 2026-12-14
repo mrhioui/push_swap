@@ -6,7 +6,7 @@
 #    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/13 23:45:52 by morhioui         ###   ########.fr        #
+#    Updated: 2026/12/14 03:37:45 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -27,6 +27,7 @@ SRCS = 	src/parsing/validate_input.c \
 		src/operations/rotate.c \
 		src/operations/push.c \
 		src/algorithms/sort_complex.c \
+		src/algorithms/sort_adaptive.c \
 		src/utils/rotation.c \
 		src/bench/benchmark.c
 all :

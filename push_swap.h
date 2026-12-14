@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/13 23:44:34 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 03:36:38 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ typedef struct s_bench
 	int				rrb;
 	int				rrr;
 	double			disorder;
-	char			stategy;
+	char			*stategy;
 }					t_bench;
 
 // Stack
@@ -63,29 +63,38 @@ int					stack_size(t_stack *stack);
 
 // Parsing
 int					parsing(char **av, int ac, int **numbers, t_flags **flags);
+void				check_algo(t_stack *stack_a, t_stack *stack_b,
+						t_bench *bench, t_flags *flags);
 
 // algorithms
-void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
+void				sort_complex(t_stack **a, t_stack **b, t_bench *bench,
+						int is_bench);
 double				compute_disorder(t_stack *a);
-void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench);
+void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench,
+						int is_bench);
 
 // Opirations
-void				ra(t_stack **a, t_bench *bench);
-void				rb(t_stack **b, t_bench *bench);
-void				rr(t_stack **a, t_stack **b, t_bench *bench);
-void				rra(t_stack **a, t_bench *bench);
-void				rrb(t_stack **b, t_bench *bench);
-void				rrr(t_stack **a, t_stack **b, t_bench *bench);
-void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench);
-void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench);
-void				sa(t_stack **stackA, t_bench *bench);
-void				sb(t_stack **stackb, t_bench *bench);
-void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench);
+void				ra(t_stack **a, t_bench *bench, int is_bench);
+void				rb(t_stack **b, t_bench *bench, int is_bench);
+void				rr(t_stack **a, t_stack **b, t_bench *bench, int is_bench);
+void				rra(t_stack **a, t_bench *bench, int is_bench);
+void				rrb(t_stack **b, t_bench *bench, int is_bench);
+void				rrr(t_stack **a, t_stack **b, t_bench *bench, int is_bench);
+void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench,
+						int is_bench);
+void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench,
+						int is_bench);
+void				sa(t_stack **stackA, t_bench *bench, int is_bench);
+void				sb(t_stack **stackb, t_bench *bench, int is_bench);
+void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench,
+						int is_bench);
 
 // Helpers
 void				rotate_stack(t_stack **stack);
 void				reverse_rotate_stack(t_stack **stack);
 
+// Benchmark
+void				bench_init(t_bench *bench);
 void				print_benchmark(t_bench *bench);
 
 #endif

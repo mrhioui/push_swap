@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/13 23:46:54 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 03:38:26 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -40,22 +40,19 @@ void	print_lst(t_stack *head)
 	printf("\n");
 }
 
-void	bench_init(t_bench *bench)
+void	check_algo(t_stack *stack_a, t_stack *stack_b, t_bench *bench,
+		t_flags *flags)
 {
-	bench->total = 0;
-	bench->sa = 0;
-	bench->sb = 0;
-	bench->ss = 0;
-	bench->pa = 0;
-	bench->pb = 0;
-	bench->ra = 0;
-	bench->rb = 0;
-	bench->rr = 0;
-	bench->rra = 0;
-	bench->rrb = 0;
-	bench->rrr = 0;
-	bench->disorder = 0.0;
-	bench->stategy = '\0';
+	if (flags->adaptive)
+		sort_adaptive(&stack_a, &stack_b, bench, flags->bench);
+	else if (flags->complex)
+		sort_complex(&stack_a, &stack_b, bench, flags->bench);
+	else if (flags->medium)
+		ft_printf("medium");
+	else if (flags->simple)
+		ft_printf("simple");
+	else
+		sort_complex(&stack_a, &stack_b, bench, flags->bench);
 }
 
 int	main(int ac, char **av)
@@ -82,9 +79,9 @@ int	main(int ac, char **av)
 	stack_b = NULL;
 	if (!stack_a)
 		return (free(numbers), free(flags), ft_printf("Error\n"), 1);
-	sort_complex(&stack_a, &stack_b, NULL);
-	// if (bench)
-	// 	print_benchmark(bench);
+	check_algo(stack_a, stack_b, bench, flags);
+	if (flags->bench)
+		print_benchmark(bench);
 	free(numbers);
 	free(flags);
 	free(bench);

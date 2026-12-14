@@ -6,11 +6,29 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:22:22 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 18:13:40 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 02:33:53 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
+void	bench_init(t_bench *bench)
+{
+	bench->total = 0;
+	bench->sa = 0;
+	bench->sb = 0;
+	bench->ss = 0;
+	bench->pa = 0;
+	bench->pb = 0;
+	bench->ra = 0;
+	bench->rb = 0;
+	bench->rr = 0;
+	bench->rra = 0;
+	bench->rrb = 0;
+	bench->rrr = 0;
+	bench->disorder = 0.0;
+	bench->stategy = "\0";
+}
 
 void	print_benchmark(t_bench *bench)
 {

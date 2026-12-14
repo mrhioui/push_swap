@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:24:07 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/10 11:23:53 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 02:30:52 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -27,7 +27,8 @@ static int	get_max_bits(t_stack *a)
 	return (bits);
 }
 
-static void	radix_pass(t_stack **a, t_stack **b, int bit, t_bench *bench)
+static void	radix_pass(t_stack **a, t_stack **b, int bit, t_bench *bench,
+		int is_bench)
 {
 	int	count;
 	int	push_count;
@@ -38,32 +39,34 @@ static void	radix_pass(t_stack **a, t_stack **b, int bit, t_bench *bench)
 	while (i < count)
 	{
 		if (((*a)->rank >> bit) & 1)
-			ra(a, bench);
+			ra(a, bench, is_bench);
 		else
-			pb(a, b, bench);
+			pb(a, b, bench, is_bench);
 		i++;
 	}
 	push_count = stack_size(*b);
 	i = 0;
 	while (i < push_count)
 	{
-		pa(a, b, bench);
+		pa(a, b, bench, is_bench);
 		i++;
 	}
 }
 
-void	sort_complex(t_stack **a, t_stack **b, t_bench *bench)
+void	sort_complex(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 {
 	int	bit;
 	int	max_bits;
 
 	if (!a || !*a || !b || *b || stack_is_sorted(*a))
 		return ;
+	if (is_bench)
+		bench->stategy = "complex / O(n log n)";
 	max_bits = get_max_bits(*a);
 	bit = 0;
 	while (bit < max_bits)
 	{
-		radix_pass(a, b, bit, bench);
+		radix_pass(a, b, bit, bench, is_bench);
 		bit++;
 	}
 }

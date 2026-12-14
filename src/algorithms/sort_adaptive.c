@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:22:30 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 18:12:55 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 02:35:32 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,7 +35,7 @@ double	compute_disorder(t_stack *a)
 	return ((double)mistakes / total_pairs);
 }
 
-void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
+void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 {
 	double	disorder;
 
@@ -44,5 +44,5 @@ void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench)
 	disorder = compute_disorder(*a);
 	if (bench)
 		bench->disorder = disorder;
-	sort_complex(a, b, bench);
+	sort_complex(a, b, bench, is_bench);
 }

@@ -6,18 +6,18 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:06:25 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/13 23:43:22 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 02:26:31 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	ra(t_stack **a, t_bench *bench)
+void	ra(t_stack **a, t_bench *bench,int is_bench)
 {
 	if (!a || !*a || !(*a)->next || (*a)->next == *a)
 		return ;
 	rotate_stack(a);
-	if (bench)
+	if (is_bench)
 	{
 		bench->ra++;
 		bench->total++;
@@ -26,12 +26,12 @@ void	ra(t_stack **a, t_bench *bench)
 		write(1, "ra\n", 3);
 }
 
-void	rb(t_stack **b, t_bench *bench)
+void	rb(t_stack **b, t_bench *bench,int is_bench)
 {
 	if (!b || !*b || !(*b)->next || (*b)->next == *b)
 		return ;
 	rotate_stack(b);
-	if (bench)
+	if (is_bench)
 	{
 		bench->rb++;
 		bench->total++;
@@ -40,7 +40,7 @@ void	rb(t_stack **b, t_bench *bench)
 		write(1, "rb\n", 3);
 }
 
-void	rr(t_stack **a, t_stack **b, t_bench *bench)
+void	rr(t_stack **a, t_stack **b, t_bench *bench,int is_bench)
 {
 	int	rotated;
 
@@ -57,7 +57,7 @@ void	rr(t_stack **a, t_stack **b, t_bench *bench)
 	}
 	if (!rotated)
 		return ;
-	if (bench)
+	if (is_bench)
 	{
 		bench->rr++;
 		bench->total++;
