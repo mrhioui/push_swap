@@ -6,11 +6,18 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/14 02:22:43 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:47:56 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
+static void	reverse_rotate_stack(t_stack **stack)
+{
+	if (!stack || !*stack || !(*stack)->next || (*stack)->next == *stack)
+		return ;
+	*stack = (*stack)->prev;
+}
 
 void	rra(t_stack **a, t_bench *bench, int is_bench)
 {

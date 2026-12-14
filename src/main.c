@@ -6,39 +6,11 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/14 03:38:26 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:27:25 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
-
-void	print_lst(t_stack *head)
-{
-	t_stack	*current;
-
-	if (!head)
-	{
-		printf("(empty)\n");
-		return ;
-	}
-	current = head;
-	do
-	{
-		printf("value: %d next: ", current->value);
-		if (current->next)
-			printf("%d", current->next->value);
-		else
-			printf("NULL");
-		printf(" prev: ");
-		if (current->prev)
-			printf("%d", current->prev->value);
-		else
-			printf("NULL");
-		printf("\n");
-		current = current->next;
-	} while (current && current != head);
-	printf("\n");
-}
 
 void	check_algo(t_stack *stack_a, t_stack *stack_b, t_bench *bench,
 		t_flags *flags)
@@ -58,23 +30,22 @@ void	check_algo(t_stack *stack_a, t_stack *stack_b, t_bench *bench,
 int	main(int ac, char **av)
 {
 	t_flags	*flags;
-	t_bench	*bench;
 	int		*numbers;
 	int		count;
+	t_bench	*bench;
 	t_stack	*stack_a;
 	t_stack	*stack_b;
 
-	if (ac < 2)
-		return (1);
+	if (ac <= 2)
+		return (ft_printf("Error\n"), 1);
 	flags = NULL;
 	numbers = NULL;
 	count = parsing(av, ac, &numbers, &flags);
-	if (!count)
+	if (count == 0)
 		return (ft_printf("Error\n"), 1);
-	bench = malloc(sizeof(t_bench));
+	bench = bench_init();
 	if (!bench)
 		return (free(numbers), free(flags), ft_printf("Error\n"), 1);
-	bench_init(bench);
 	stack_a = stack_init(numbers, count);
 	stack_b = NULL;
 	if (!stack_a)

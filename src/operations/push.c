@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/14 03:25:21 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 17:10:17 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,6 @@ void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 		ft_printf("%s\n", "pa");
 }
 
-// TODO: Push the top node of stackA onto stackB; print and count pb only
-// when a node was moved.
 void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 {
 	if (!stackA || !stackB || !*stackA)

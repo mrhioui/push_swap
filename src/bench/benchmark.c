@@ -6,14 +6,19 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:22:22 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/14 02:33:53 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:50:20 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	bench_init(t_bench *bench)
+t_bench	*bench_init(void)
 {
+	t_bench	*bench;
+
+	bench = malloc(sizeof(t_bench));
+	if (!bench)
+		return (NULL);
 	bench->total = 0;
 	bench->sa = 0;
 	bench->sb = 0;
@@ -28,6 +33,7 @@ void	bench_init(t_bench *bench)
 	bench->rrr = 0;
 	bench->disorder = 0.0;
 	bench->stategy = "\0";
+	return (bench);
 }
 
 void	print_benchmark(t_bench *bench)

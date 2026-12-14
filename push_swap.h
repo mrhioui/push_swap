@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/14 03:36:38 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:47:40 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,24 +54,17 @@ typedef struct s_bench
 	char			*stategy;
 }					t_bench;
 
+// Parsing
+int					parsing(char **av, int ac, int **numbers, t_flags **flags);
+void				check_algo(t_stack *stack_a, t_stack *stack_b,
+						t_bench *bench, t_flags *flags);
+
 // Stack
 t_stack				*stack_init(int *numbers, int count);
 void				stack_free(t_stack *stack);
 void				assign_ranks(t_stack *stack);
 int					stack_is_sorted(t_stack *stack);
 int					stack_size(t_stack *stack);
-
-// Parsing
-int					parsing(char **av, int ac, int **numbers, t_flags **flags);
-void				check_algo(t_stack *stack_a, t_stack *stack_b,
-						t_bench *bench, t_flags *flags);
-
-// algorithms
-void				sort_complex(t_stack **a, t_stack **b, t_bench *bench,
-						int is_bench);
-double				compute_disorder(t_stack *a);
-void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench,
-						int is_bench);
 
 // Opirations
 void				ra(t_stack **a, t_bench *bench, int is_bench);
@@ -89,12 +82,15 @@ void				sb(t_stack **stackb, t_bench *bench, int is_bench);
 void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench,
 						int is_bench);
 
-// Helpers
-void				rotate_stack(t_stack **stack);
-void				reverse_rotate_stack(t_stack **stack);
+// algorithms
+void				sort_complex(t_stack **a, t_stack **b, t_bench *bench,
+						int is_bench);
+double				compute_disorder(t_stack *a);
+void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench,
+						int is_bench);
 
 // Benchmark
-void				bench_init(t_bench *bench);
+t_bench				*bench_init(void);
 void				print_benchmark(t_bench *bench);
 
 #endif

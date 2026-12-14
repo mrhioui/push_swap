@@ -6,14 +6,13 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 20:36:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/13 23:28:10 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/14 20:29:00 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-	static int
-	is_valid_number(char *str)
+static int	is_valid_number(char *str)
 {
 	long	nb;
 	int		sign;
@@ -189,6 +188,7 @@ int	parsing(char **av, int ac, int **numbers, t_flags **flags)
 		}
 		else if (!parse_numbers(av[i], numbers, &count))
 			return (free_parsing(numbers, flags));
+		
 		i++;
 	}
 	if (!count || has_duplicates(*numbers, count))
