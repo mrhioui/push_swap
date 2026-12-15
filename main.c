@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 12:53:22 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/15 01:18:32 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,45 +35,56 @@ void	print_rank(t_stack *head)
 	}
 	printf("\n");
 }
-
-int	main(int ac, char **av)
+void print_stack(t_stack *stack)
 {
-	t_stack *node;
-	t_stack *node2;
-	t_stack *head;
-	if (ac < 2)
+	int i;
+	t_stack *first;
+
+	i = 0;
+	first = stack;
+	printf("Node [%d] | Value: %d | Rank: %d\n",
+		   i, stack->value, stack->rank);
+	stack = stack->next;
+	i++;
+	while (stack != first)
 	{
-		printf("Error");
-		return (1);
-	}
-	node = stack_new(ft_atoi(av[1]));
-	head = node;
-	int i = 2;
-	while (av[i])
-	{
-		node->next = stack_new(ft_atoi(av[i]));
-		node = node->next;
+		printf("Node [%d] | Value: %d | Rank: %d\n",
+			   i, stack->value, stack->rank);
+		stack = stack->next;
 		i++;
 	}
+}
+int	main(int ac, char **av)
+{
 
-	node = stack_new(ft_atoi(av[1]));
-
-	assign_ranks(head);
-
-	// print_lst(head);
-	// ra(&head, NULL);
-	// print_lst(head);
-	// rra(&head, NULL);
-	// printf("\n");
-	printf("stack : ");
-	print_lst(head);
-	printf("rank : ");
-	print_rank(head);
-	sort_complex(&head, &node2, NULL);
-	printf("sorted stack : ");
-	print_lst(head);
-
-	stack_free(&head);
-
+	t_stack *stackA;
+	t_stack *stackB;
+	// int av[] =
+	// 	{2,1,3,6,5,8};
+	// int av[] =
+	// {100, -500, 42, 0, 999};
+	// int av[] =
+	// {
+	// 	847, -235, 691, 42, -918,
+	// 	503, -76, 1000, -444, 129,
+	// 	-651, 38, 772, -309, 555,
+	// 	-1000, 284, -12, 963, -487};
+	// int av[] =
+	// {2,1,3,6,5,8};
+	
+	stackA = NULL;
+	stackB = NULL;
+	Parsing(&stackA, &av[1], ac-1);
+	// printf("\n--- STACK A ---\n");
+	// print_stack(stackA);
+	insertion_sort(&stackA, &stackB, ac);
+	
+	printf("\n--- STACK A ---\n");
+	print_stack(stackA);
+	stack_free(&stackA);
+	printf("\n--- STACK B ---\n");
+	print_stack(stackB);
+	stack_free(&stackB);
 	return (0);
+
 }

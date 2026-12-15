@@ -3,16 +3,17 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/08 13:21:19 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/15 01:01:16 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAT_FT
 # define PUSH_SWAT_FT
 
+# define GREEN   "\033[32m"
 # include "libft/ft_printf.h"
 # include "libft/libft.h"
 # include <stdio.h>
@@ -56,6 +57,7 @@ void				Parsing(t_stack **stack, char **av, int ac);
 
 // algorithms
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
+void				insertion_sort(t_stack **stackA, t_stack **stackB, int ac);
 
 // Opirations
 void				ra(t_stack **a, t_bench *bench);
@@ -64,6 +66,12 @@ void				rr(t_stack **a, t_stack **b, t_bench *bench);
 void				rra(t_stack **a, t_bench *bench);
 void				rrb(t_stack **b, t_bench *bench);
 void				rrr(t_stack **a, t_stack **b, t_bench *bench);
+void				sa(t_stack **stackA, t_bench *bench);
+void				sb(t_stack **stackB, t_bench *bench);
+void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench);
+void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench);
+void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench);
+
 
 // Helpers
 void				rotate_stack(t_stack **stack);

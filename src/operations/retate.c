@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   retate.c                                           :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:06:25 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/06 08:19:11 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/15 00:59:24 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -23,6 +23,7 @@ void	ra(t_stack **a, t_bench *bench)
 		bench->total++;
 	}
 	write(1, "ra\n", 3);
+	
 }
 
 void	rb(t_stack **b, t_bench *bench)
@@ -36,6 +37,7 @@ void	rb(t_stack **b, t_bench *bench)
 		bench->total++;
 	}
 	write(1, "rb\n", 3);
+	
 }
 
 void	rr(t_stack **a, t_stack **b, t_bench *bench)
@@ -50,4 +52,5 @@ void	rr(t_stack **a, t_stack **b, t_bench *bench)
 		bench->total++;
 	}
 	write(1, "rr\n", 3);
+	
 }
