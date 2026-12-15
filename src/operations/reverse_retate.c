@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/15 00:59:36 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:04:24 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,7 @@
 
 void	rra(t_stack **a, t_bench *bench)
 {
-	if (!a || !*a || !(*a)->next)
+	if (!a || !*a || !(*a)->next || (*a)->next == *a)
 		return ;
 	reverse_rotate_stack(a);
 	if (bench)
@@ -22,12 +22,12 @@ void	rra(t_stack **a, t_bench *bench)
 		bench->rra++;
 		bench->total++;
 	}
-	write(1, "rra\n", 4);
+	write(1, "rra\n", 3);
 }
 
 void	rrb(t_stack **b, t_bench *bench)
 {
-	if (!b || !*b || !(*b)->next)
+	if (!b || !*b || !(*b)->next || (*b)->next == *b)
 		return ;
 	reverse_rotate_stack(b);
 	if (bench)
@@ -35,19 +35,30 @@ void	rrb(t_stack **b, t_bench *bench)
 		bench->rrb++;
 		bench->total++;
 	}
-	write(1, "rrb\n", 4);
+	write(1, "rrb\n", 3);
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench)
 {
-	if (!a || !*a || !(*a)->next || !b || !*b || !(*b)->next)
+	int	rotated;
+
+	rotated = 0;
+	if (a && *a && (*a)->next && (*a)->next != *a)
+	{
+		reverse_rotate_stack(a);
+		rotated = 1;
+	}
+	if (b && *b && (*b)->next && (*b)->next != *b)
+	{
+		reverse_rotate_stack(b);
+		rotated = 1;
+	}
+	if (!rotated)
 		return ;
-	reverse_rotate_stack(a);
-	reverse_rotate_stack(b);
 	if (bench)
 	{
 		bench->rrr++;
 		bench->total++;
 	}
-	write(1, "rrr\n", 4);
+	write(1, "rrr\n", 3);
 }

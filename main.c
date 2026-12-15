@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/15 01:18:32 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:07:45 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -81,10 +81,9 @@ int	main(int ac, char **av)
 	
 	printf("\n--- STACK A ---\n");
 	print_stack(stackA);
-	stack_free(&stackA);
 	printf("\n--- STACK B ---\n");
 	print_stack(stackB);
-	stack_free(&stackB);
+	stack_free(&stackA);
 	return (0);
 
 }

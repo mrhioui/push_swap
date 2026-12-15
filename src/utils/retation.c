@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   retation.c                                         :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:19:44 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/07 22:55:30 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:06:08 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,38 +14,14 @@
 
 void	rotate_stack(t_stack **stack)
 {
-	t_stack	*old_head;
-	t_stack	*new_head;
-	t_stack	*tail;
-
-	if (!stack || !*stack || !(*stack)->next)
+	if (!stack || !*stack || !(*stack)->next || (*stack)->next == *stack)
 		return ;
-	old_head = *stack;
-	new_head = old_head->next;
-	tail = new_head;
-	while (tail->next)
-		tail = tail->next;
-	*stack = new_head;
-	new_head->prev = NULL;
-	tail->next = old_head;
-	old_head->prev = tail;
-	old_head->next = NULL;
+	*stack = (*stack)->next;
 }
 
 void	reverse_rotate_stack(t_stack **stack)
 {
-	t_stack	*before_last;
-	t_stack	*last;
-
-	if (!stack || !*stack || !(*stack)->next)
+	if (!stack || !*stack || !(*stack)->next || (*stack)->next == *stack)
 		return ;
-	before_last = *stack;
-	while (before_last->next->next)
-		before_last = before_last->next;
-	last = before_last->next;
-	before_last->next = NULL;
-	last->prev = NULL;
-	last->next = *stack;
-	(*stack)->prev = last;
-	*stack = last;
+	*stack = (*stack)->prev;
 }

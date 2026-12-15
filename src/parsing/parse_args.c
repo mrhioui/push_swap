@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 02:37:00 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/15 01:17:59 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/15 19:09:53 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -44,7 +44,6 @@ void Parsing(t_stack **stack, char **av, int ac)
 	t_stack *temp;
 	int i;
 
-	printf("here");
 	i = 0;
 	temp = stack_new(ft_atoi(av[i++]));
 	if (!temp)
