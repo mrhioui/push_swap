@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/15 21:29:33 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:27:57 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,9 @@
 # include "libft/libft.h"
 # include <stdio.h>
 # include <stdlib.h>
+
+
+extern int count;
 
 typedef struct s_stack
 {
@@ -58,7 +61,7 @@ void				Parsing(t_stack **stack, char **av, int ac);
 // algorithms
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
 void				bubble_sort(t_stack **stackA, t_stack **stackB, int ac);
-
+void				simple_sort(t_stack **a, t_stack **b, t_bench *bench);
 // Opirations
 void				ra(t_stack **a, t_bench *bench);
 void				rb(t_stack **b, t_bench *bench);

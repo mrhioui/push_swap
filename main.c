@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/16 00:06:12 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:28:51 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -54,6 +54,7 @@ void print_stack(t_stack *stack)
 		i++;
 	}
 }
+int count=0;
 int	main(int ac, char **av)
 {
 
@@ -77,8 +78,9 @@ int	main(int ac, char **av)
 	Parsing(&stackA, &av[1], ac-1);
 	// printf("\n--- STACK A ---\n");
 	// print_stack(stackA);
-	bubble_sort(&stackA, &stackB, ac-1);
-	
+	//bubble_sort(&stackA, &stackB, ac-1);
+	simple_sort(&stackA, &stackB, NULL);
+	printf("operation:%d\n",count);
 	printf("\n--- STACK A ---\n");
 	print_stack(stackA);
 	printf("\n--- STACK B ---\n");

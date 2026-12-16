@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/16 00:46:15 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:49:43 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -53,6 +53,8 @@ void pa(t_stack **stackA, t_stack **stackB, t_bench *bench)
 	printf("%s\n", "pa");
 	if (bench == NULL)
 		bench=NULL;
+	count++;
+
 }
 
 void pb(t_stack **stackA, t_stack **stackB, t_bench *bench)
@@ -63,5 +65,5 @@ void pb(t_stack **stackA, t_stack **stackB, t_bench *bench)
 		bench=NULL;
 	pushStack(stackA, stackB,NULL);
 	printf("%s\n", "pb");
-	
+	count++;
 }

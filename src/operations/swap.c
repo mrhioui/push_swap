@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/16 00:48:20 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 17:50:24 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,6 +37,7 @@ void	sa(t_stack **stackA, t_bench *bench)
 	ft_printf("%s\n", "sa");
 	if (bench == NULL)
 		bench=NULL;
+	count++;
 }
 
 void	sb(t_stack **stackB, t_bench *bench)
@@ -47,6 +48,7 @@ void	sb(t_stack **stackB, t_bench *bench)
 	ft_printf("%s\n", "sb");
 	if (bench == NULL)
 		bench=NULL;
+	count++;
 }
 
 void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench)
@@ -58,4 +60,5 @@ void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench)
 	ft_printf("%s\n", "ss");
 	if (bench == NULL)
 		bench=NULL;
+	count++;
 }

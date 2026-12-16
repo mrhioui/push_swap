@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/16 01:32:29 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 22:39:17 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -32,32 +32,6 @@ void printstack(t_stack *stack)
 	}
 }
 
-void sort_threeB(t_stack **stack)
-{
-	int first;
-	int second;
-	int third;
-
-	first = (*stack)->rank;
-	second = (*stack)->next->rank;
-	third = (*stack)->prev->rank;
-	if (first < second && second < third)
-	{
-		sb(stack, NULL);
-		rrb(stack, NULL);
-	}
-	else if (first < second && second > third && first < third)
-		rb(stack, NULL);
-	else if (first > second && second < third && first < third)
-		rrb(stack, NULL);
-	else if (first < second && second > third && first > third)
-		sb(stack, NULL);
-	else if (first > second && second < third && first > third)
-	{
-		sb(stack, NULL);
-		rb(stack, NULL);
-	}
-}
 
 void sort_threeA(t_stack **stack)
 {
@@ -71,21 +45,22 @@ void sort_threeA(t_stack **stack)
 
 	if (first > second && second < third && first < third)
 		sa(stack, NULL);
-	else if (first > second && second > third)
+	else if  (first > second && second > third)
 	{
 		sa(stack, NULL);
 		rra(stack, NULL);
 	}
-	else if (first > second && second < third && first > third)
+	else if  (first > second && second < third && first > third)
 		ra(stack, NULL);
-	else if (first < second && second > third && first < third)
+	else if  (first < second && second > third && first < third)
 	{
 		sa(stack, NULL);
 		ra(stack, NULL);
 	}
-	else if (first < second && second > third && first > third)
+	else if  (first < second && second > third && first > third)
 		rra(stack, NULL);
 }
+
 int is_sorted(t_stack *stack)
 {
 	t_stack *first;
@@ -112,84 +87,68 @@ void debug_stacks(t_stack *a, t_stack *b)
 	printf("\n");
 }
 
-void bubble_sort(t_stack **stackA, t_stack **stackB, int ac)
-{
-	int size;
-	int pass;
-	int i;
-	int inb;
 
-	inb = 0;
-	printf("ac:%d\n", ac);
-	size = stack_size(*stackA);
-	pass = size - 1;
-	printf("pass:%d\n",pass);
-	sort_threeA(stackA);
-	while (pass > 0)
+
+
+static int	min_position(t_stack *stack, int size)
+{
+	int	i;
+	int	pos;
+	int	min;
+
+	i = 0;
+	pos = 0;
+	min = stack->rank;
+	while (i < size)
 	{
-		i = 0;
-		while (i < pass/2)
+		if (stack->rank < min)
 		{
-			printf("here1\n");
-			pb(stackA, stackB, NULL);
-			pb(stackA, stackB, NULL);
-			pb(stackA, stackB, NULL);			
-		//debug_stacks(*stackA,*stackB);
-			if (*stackA)
-			{
-				sort_threeA(stackA);
-				sort_threeA(stackA);
-				sort_threeA(stackA);
-			}
-			if (*stackB)
-			{
-				sort_threeB(stackB);
-				sort_threeB(stackB);
-				sort_threeB(stackB);
-			}
-			// if (stackA && *stackA && stack_size(*stackA) >= 3)
-			// 	sort_threeA(stackA);
-			//if (!*stackA || (*stackB)->rank < (*stackA)->rank)
-			// pa(stackA, stackB, NULL);
-			// pa(stackA, stackB, NULL);
-			// pa(stackA, stackB, NULL);
-			i++;
-			//debug_stacks(*stackA,*stackB);
+			min = stack->rank;
+			pos = i;
 		}
-		while (i < pass)
-		{
-			printf("here1\n");
-						
-			//debug_stacks(*stackA,*stackB);
-			if (*stackA)
-			{
-				sort_threeA(stackA);
-				sort_threeA(stackA);
-				sort_threeA(stackA);
-			}
-			if (*stackB)
-			{
-				sort_threeB(stackB);
-				sort_threeB(stackB);
-				sort_threeB(stackB);
-			}
-			pa(stackA, stackB, NULL);
-			pa(stackA, stackB, NULL);
-			pa(stackA, stackB, NULL);
-			// if (stackA && *stackA && stack_size(*stackA) >= 3)
-			// 	sort_threeA(stackA);
-			//if (!*stackA || (*stackB)->rank < (*stackA)->rank)
-			// pa(stackA, stackB, NULL);
-			// pa(stackA, stackB, NULL);
-			// pa(stackA, stackB, NULL);
-			i++;
-			//debug_stacks(*stackA,*stackB);
-		}
-		if (is_sorted(*stackA) && (!*stackB))
-			return;
-		// if (!*stackB)
-		// 	break ;
-		pass--;
+		stack = stack->next;
+		i++;
 	}
-	
+	return (pos);
+}
+
+static void	push_min(t_stack **stackA, t_stack **stackB, int size, t_bench *bench)
+{
+	int	pos;
+
+	pos = min_position(*stackA, size);
+	if (pos <= size / 2)
+	{
+		while (pos > 0)
+		{	
+			ra(stackA, bench);
+			pos--;
+		}
+	}
+	else
+	{
+		while (pos < size)
+		{	
+			rra(stackA, bench);
+			pos++;
+		}
+	}
+	pb(stackA, stackB, bench);
+}
+
+void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench)
+{
+	int	size;
+
+	if (is_sorted(*stackA))
+		return ;
+	size = stack_size(*stackA);
+	while (size > 3)
+		push_min(stackA, stackB, size--, bench);
+	if (size == 3)
+		sort_threeA(stackA);
+	else if ((*stackA)->rank > (*stackA)->next->rank)
+		sa(stackA, bench);
+	while (*stackB)
+		pa(stackA, stackB, bench);
 }
