@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/15 19:04:24 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/15 21:30:14 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,7 +22,7 @@ void	rra(t_stack **a, t_bench *bench)
 		bench->rra++;
 		bench->total++;
 	}
-	write(1, "rra\n", 3);
+	write(1, "rra\n", 4);
 }
 
 void	rrb(t_stack **b, t_bench *bench)

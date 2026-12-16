@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/15 00:58:19 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:46:15 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,7 +38,6 @@ void pushStack(t_stack **Fstack, t_stack **Sstack, t_bench *bench)
 		newNode->next = (*Sstack);
 		newNode->prev = (*Sstack)->prev;
 		newNode->prev->next = newNode;
-		(*Sstack)->prev->next = newNode;
 		(*Sstack)->prev = newNode;
 		*Sstack = newNode;
 	}

@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/15 00:58:34 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/16 00:48:20 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,7 +51,7 @@ void	sb(t_stack **stackB, t_bench *bench)
 
 void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
-	if ((*stackA == NULL || (*stackA)->next==NULL) || (*stackB == NULL|| (*stackB)->next==NULL))
+	if ((*stackA == NULL && (*stackA)->next==NULL) || (*stackB == NULL&& (*stackB)->next==NULL))
 		return ;
 	swapStack(stackA,NULL);
 	swapStack(stackB,NULL);
