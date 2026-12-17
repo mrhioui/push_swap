@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:05:00 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/12 22:18:50 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:02:13 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,14 +56,17 @@ t_stack	*stack_init(int *numbers, int count)
 	if (i <= count)
 		return (stack_free(head), NULL);
 	if (head)
-		(tail->next = head, head->prev = tail);
+	{
+		tail->next = head;
+		head->prev = tail;
+	}
 	assign_ranks(head);
 	return (head);
 }
 
 void	stack_free(t_stack *stack)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	if (stack && stack->prev && stack->prev->next == stack)
 		stack->prev->next = NULL;

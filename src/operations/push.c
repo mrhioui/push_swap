@@ -6,20 +6,14 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/14 17:10:17 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:58:01 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	push_stack(t_stack **Fstack, t_stack **Sstack)
+static void	detach_node(t_stack **Sstack, t_stack *node)
 {
-	t_stack	*node;
-	t_stack	*tail;
-
-	if (!Fstack || !Sstack || !*Sstack)
-		return ;
-	node = *Sstack;
 	if (node->next == node)
 		*Sstack = NULL;
 	else
@@ -28,6 +22,12 @@ void	push_stack(t_stack **Fstack, t_stack **Sstack)
 		node->next->prev = node->prev;
 		*Sstack = node->next;
 	}
+}
+
+static void	insert_node(t_stack **Fstack, t_stack *node)
+{
+	t_stack	*tail;
+
 	if (!*Fstack)
 	{
 		node->next = node;
@@ -42,6 +42,17 @@ void	push_stack(t_stack **Fstack, t_stack **Sstack)
 		(*Fstack)->prev = node;
 	}
 	*Fstack = node;
+}
+
+static void	push_stack(t_stack **Fstack, t_stack **Sstack)
+{
+	t_stack	*node;
+
+	if (!Fstack || !Sstack || !*Sstack)
+		return ;
+	node = *Sstack;
+	detach_node(Sstack, node);
+	insert_node(Fstack, node);
 }
 
 void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)

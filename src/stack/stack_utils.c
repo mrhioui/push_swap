@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:42:52 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/12 22:05:12 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:10:21 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -48,11 +48,13 @@ int	stack_size(t_stack *stack)
 		return (0);
 	head = stack;
 	size = 0;
-	do
+	while (1)
 	{
 		size++;
 		stack = stack->next;
-	} while (stack && stack != head);
+		if (stack == head)
+			break ;
+	}
 	return (size);
 }
 
@@ -65,17 +67,21 @@ void	assign_ranks(t_stack *stack)
 	if (!stack)
 		return ;
 	current = stack;
-	do
+	while (current)
 	{
 		rank = 0;
 		scan = stack;
-		do
+		while (scan)
 		{
 			if (scan->value < current->value)
 				rank++;
 			scan = scan->next;
-		} while (scan && scan != stack);
+			if (scan == stack)
+				break ;
+		}
 		current->rank = rank;
 		current = current->next;
-	} while (current && current != stack);
+		if (current == stack)
+			break ;
+	}
 }

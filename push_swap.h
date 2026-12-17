@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/14 20:47:40 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/17 18:06:38 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -56,8 +56,14 @@ typedef struct s_bench
 
 // Parsing
 int					parsing(char **av, int ac, int **numbers, t_flags **flags);
-void				check_algo(t_stack *stack_a, t_stack *stack_b,
+void				check_algo(t_stack **stack_a, t_stack **stack_b,
 						t_bench *bench, t_flags *flags);
+int					is_valid_number(char *str);
+int					validate_numbers(char **nbrs);
+int					*append_numbers(char **nbrs, int *numbers, int count,
+						int size);
+void				free_nbrs(char **nbrs);
+int					has_duplicates(int *numbers, int count);
 
 // Stack
 t_stack				*stack_init(int *numbers, int count);
