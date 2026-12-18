@@ -6,134 +6,95 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 20:36:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/08 14:19:29 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:19:40 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+#include <limits.h>
 
-int	IsInt(char *num)
+static t_flags	*flags_struct(void)
 {
-	int	i;
+	t_flags	*flags;
 
-	i = 0;
-	if ((num[0] == '+' || num[0] == '-') && num[i + 1])
-		i++;
-	while (num[i])
-	{
-		if ((ft_isdigit(num[i]) == 0))
-			return (0);
-		i++;
-	}
+	flags = malloc(sizeof(*flags));
+	if (!flags)
+		return (NULL);
+	flags->bench = 0;
+	flags->simple = 0;
+	flags->medium = 0;
+	flags->complex = 0;
+	flags->adaptive = 0;
+	return (flags);
+}
+
+static int	is_valid_flag(char *flag, t_flags *l_flags)
+{
+	if (!ft_strncmp(flag, "--bench", 8) && !l_flags->bench)
+		l_flags->bench = 1;
+	else if (!ft_strncmp(flag, "--simple", 9) && !l_flags->simple)
+		l_flags->simple = 1;
+	else if (!ft_strncmp(flag, "--medium", 9) && !l_flags->medium)
+		l_flags->medium = 1;
+	else if (!ft_strncmp(flag, "--complex", 10) && !l_flags->complex)
+		l_flags->complex = 1;
+	else if (!ft_strncmp(flag, "--adaptive", 11) && !l_flags->adaptive)
+		l_flags->adaptive = 1;
+	else
+		return (0);
 	return (1);
 }
 
-int	validNmbs(char **num)
+static int	free_parsing(int **numbers, t_flags **flags)
 {
-	int	i;
+	free(*numbers);
+	*numbers = NULL;
+	free(*flags);
+	*flags = NULL;
+	return (0);
+}
 
-	i = 0;
-	while (num[i])
-	{
-		if (!num[i][0] || IsInt(num[i]) == 0)
-			return (0);
-		i++;
-	}
+static int	parse_numbers(char *arg, int **numbers, int *count)
+{
+	int		size;
+	int		*new;
+	char	**nbrs;
+
+	nbrs = ft_split(arg, ' ');
+	if (!nbrs)
+		return (0);
+	size = validate_numbers(nbrs);
+	if (!size)
+		return (free_nbrs(nbrs), 0);
+	new = append_numbers(nbrs, *numbers, *count, size);
+	if (!new)
+		return (free_nbrs(nbrs), 0);
+	free(*numbers);
+	*numbers = new;
+	*count += size;
+	free_nbrs(nbrs);
 	return (1);
 }
 
-int	IsDuplicate(int *numbers, int num, int size)
+int	parsing(char **av, int ac, int **numbers, t_flags **flags)
 {
 	int	i;
+	int	count;
 
-	i = 0;
-	// printf("numbers[i]:%d num:%d\n",numbers[i],num);
-	while (i < size)
+	*numbers = NULL;
+	*flags = flags_struct();
+	if (!*flags)
+		return (0);
+	i = 1;
+	count = 0;
+	while (i < ac)
 	{
-		if (num == numbers[i])
-			return (-1);
+		if (!is_valid_flag(av[i], *flags) && !parse_numbers(av[i], numbers,
+				&count))
+			return (free_parsing(numbers, flags));
 		i++;
 	}
-	return (1);
+	if (!count || has_duplicates(*numbers, count))
+		return (free_parsing(numbers, flags));
+	return (count);
 }
-
-int	ValidInt(char **stack, int ac)
-{
-	int			i;
-	int			*numbers;
-	long long	num;
-
-	i = 0;
-	numbers = ft_calloc(ac, sizeof(int));
-	if (!numbers)
-		return (-1);
-	while (stack[i])
-	{
-		num = ft_atoi(stack[i]);
-		if ((num > 2147483647 || num < -2147483648) || (IsDuplicate(numbers,
-					num, i) == -1))
-		{
-			free(numbers);
-			return (-1);
-		}
-		numbers[i] = num;
-		i++;
-	}
-	free(numbers);
-	return (0);
-}
-
-int	isValidFlg(char *flag)
-{
-	char	*flags[6];
-	int		i;
-
-	i = 0;
-	flags[0] = "--simple";
-	flags[1] = "--medium";
-	flags[2] = "--complex";
-	flags[3] = "--adaptive";
-	flags[4] = "--bench";
-	flags[5] = NULL;
-	while (flags[i])
-	{
-		if (ft_strncmp(flags[i], flag, ft_strlen(flags[i])) == 0)
-			return (1);
-		i++;
-	}
-	return (0);
-}
-
-int	ValidParsing(char **av, int ac)
-{
-	int	flag;
-	int	digit;
-	int	secDigit;
-
-	digit = IsInt(av[0]);
-	secDigit = av[1] ? IsInt(av[1]) : 0;
-	flag = isValidFlg(av[0]);
-	// printf("av[0][0]:%c,flag:%d,digit:%d,secdigit:%d\n",av[0][0],flag,digit,secDigit);
-	if ((digit == 0) && (flag == 0))
-		return (-1);
-	if ((digit == 0) && (secDigit == 0))
-		return (-1);
-	if (digit == 1)
-	{
-		if (validNmbs(&av[0]) == 0)
-			return (-1);
-		return (ValidInt(av, ac));
-	}
-	else if (secDigit == 1)
-	{
-		if (validNmbs(&av[1]) == 0)
-			return (-1);
-		return (ValidInt(av, ac));
-	}
-	return (0);
-}
-
-// void Parse(char **av,int ac)
-// {
-// 	printf("%d\n",ValidParsing(av,ac));
-// }

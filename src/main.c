@@ -6,90 +6,74 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/10 10:39:18 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/17 19:21:34 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../push_swap.h"
 
-void	print_lst(t_stack *head)
+void	check_algo(t_stack **stack_a, t_stack **stack_b, t_bench *bench,
+		t_flags *flags)
 {
-	t_stack	*current;
-
-	if (!head)
-	{
-		printf("(empty)\n");
-		return ;
-	}
-	current = head;
-	do
-	{
-		printf("value: %d next: ", current->value);
-		if (current->next)
-			printf("%d", current->next->value);
-		else
-			printf("NULL");
-		printf(" prev: ");
-		if (current->prev)
-			printf("%d", current->prev->value);
-		else
-			printf("NULL");
-		printf("\n");
-		current = current->next;
-	} while (current && current != head);
-	printf("\n");
-}
-
-static int	append_node(t_stack **head, t_stack **tail, int value)
-{
-	t_stack	*node;
-
-	node = stack_new(value);
-	if (!node)
-		return (0);
-	node->prev = *tail;
-	if (*tail)
-		(*tail)->next = node;
+	if (flags->adaptive)
+		sort_adaptive(stack_a, stack_b, bench, flags->bench);
+	else if (flags->complex)
+		sort_complex(stack_a, stack_b, bench, flags->bench);
+	else if (flags->medium)
+		ft_printf("medium");
+	else if (flags->simple)
+		ft_printf("simple");
 	else
-		*head = node;
-	*tail = node;
-	return (1);
+		sort_complex(stack_a, stack_b, bench, flags->bench);
 }
 
-t_stack	*stack_init(char **av, int size)
+static void	free_all(int *numbers, t_flags *flags, t_bench *bench,
+		t_stack *stack_a, t_stack *stack_b)
 {
-	t_stack	*head;
-	t_stack	*tail;
-	int		i;
+	free(numbers);
+	free(flags);
+	free(bench);
+	stack_free(stack_a);
+	stack_free(stack_b);
+}
 
-	head = NULL;
-	tail = NULL;
-	i = 1;
-	while (i <= size && append_node(&head, &tail, ft_atoi(av[i])))
-		i++;
-	if (i <= size)
-		return (stack_free(head), NULL);
-	if (head)
-		(tail->next = head, head->prev = tail);
-	assign_ranks(head);
-	return (head);
+static int	init_program(int *numbers, int count, t_bench **bench,
+		t_stack **stack_a)
+{
+	*bench = bench_init();
+	if (!*bench)
+		return (0);
+	*stack_a = stack_init(numbers, count);
+	return (*stack_a != NULL);
 }
 
 int	main(int ac, char **av)
 {
-	t_stack *stack1;
-	t_stack *stack2;
+	int		count;
+	int		*numbers;
+	t_flags	*flags;
+	t_bench	*bench;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 
-	if (ac < 2)
-		return (1);
-	stack1 = stack_init(av, ac - 1);
-	if (!stack1)
-		return (1);
-	stack2 = NULL;
-
-	// print_lst(stack1);
-	sort_complex(&stack1, &stack2, NULL);
-	print_lst(stack1);
-
+	flags = NULL;
+	numbers = NULL;
+	bench = NULL;
+	stack_a = NULL;
+	stack_b = NULL;
+	if (ac <= 2)
+		return (ft_printf("Error\n"), 1);
+	count = parsing(av, ac, &numbers, &flags);
+	if (!count)
+		return (ft_printf("Error\n"), 1);
+	if (!init_program(numbers, count, &bench, &stack_a))
+	{
+		free_all(numbers, flags, bench, stack_a, stack_b);
+		return (ft_printf("Error\n"), 1);
+	}
+	check_algo(&stack_a, &stack_b, bench, flags);
+	if (flags->bench)
+		print_benchmark(bench);
+	free_all(numbers, flags, bench, stack_a, stack_b);
 	return (0);
 }
