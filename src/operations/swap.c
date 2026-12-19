@@ -6,59 +6,67 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/09 17:49:52 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:35:19 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	swapStack(t_stack **stack)
+static void	swapStack(t_stack **stack)
 {
 	int	valueA;
+	int	tmpRank;
 
-	if (*stack == NULL)
-	{
+	if (*stack == NULL || (*stack)->next == NULL)
 		return ;
-	}
-	// TODO:swapStack crashes on a one-node stack and swaps value without rank
 	valueA = (*stack)->value;
+	tmpRank = (*stack)->rank;
 	(*stack)->value = (*stack)->next->value;
+	(*stack)->rank = (*stack)->next->rank;
 	(*stack)->next->value = valueA;
+	(*stack)->next->rank = tmpRank;
 }
 
-// TODO: still print/count even if no swap occurred
-void	sa(t_stack **stackA, t_bench *bench)
+void	sa(t_stack **stackA, t_bench *bench, int is_bench)
 {
+	if (*stackA == NULL || (*stackA)->next == NULL)
+		return ;
 	swapStack(stackA);
-	if (bench)
+	if (is_bench)
 	{
 		bench->sa++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "sa");
+	else
+		ft_printf("sa\n");
 }
 
-// TODO: still print/count even if no swap occurred
-void	sb(t_stack **stackB, t_bench *bench)
+void	sb(t_stack **stackB, t_bench *bench, int is_bench)
 {
+	if (*stackB == NULL || (*stackB)->next == NULL)
+		return ;
 	swapStack(stackB);
-	if (bench)
+	if (is_bench)
 	{
 		bench->sb++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "sb");
+	else
+		ft_printf("sb\n");
 }
 
-// TODO: still print/count even if no swap occurred
-void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench)
+void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 {
+	if ((*stackA == NULL && (*stackA)->next == NULL) || (*stackB == NULL
+			&& (*stackB)->next == NULL))
+		return ;
 	swapStack(stackA);
 	swapStack(stackB);
-	if (bench)
+	if (is_bench)
 	{
 		bench->ss++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "ss");
+	else
+		ft_printf("ss\n");
 }

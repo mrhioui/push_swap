@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/18 21:04:47 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:35:01 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -79,16 +79,15 @@ void				rr(t_stack **a, t_stack **b, t_bench *bench, int is_bench);
 void				rra(t_stack **a, t_bench *bench, int is_bench);
 void				rrb(t_stack **b, t_bench *bench, int is_bench);
 void				rrr(t_stack **a, t_stack **b, t_bench *bench, int is_bench);
-void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench,
-						int is_bench);
-void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench,
-						int is_bench);
 void				sa(t_stack **stackA, t_bench *bench, int is_bench);
-void				sb(t_stack **stackb, t_bench *bench, int is_bench);
-void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench,
-						int is_bench);
+void				sb(t_stack **stackB, t_bench *bench, int is_bench);
+void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench);
+void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench);
+void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench);
 
 // algorithms
+void				simple_sort(t_stack **a, t_stack **b, t_bench *bench,
+						int is_bench);
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench,
 						int is_bench);
 double				compute_disorder(t_stack *a);

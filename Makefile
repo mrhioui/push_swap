@@ -6,7 +6,7 @@
 #    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/09 10:09:28 by morhioui         ###   ########.fr        #
+#    Updated: 2026/12/19 18:41:16 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -19,8 +19,9 @@ DIRLIBFT = libft
 LIBFT  = libft/libft.a
 OUT = ./push_swap
 
-SRCS = src/parsing/parse_args.c \
+SRCS = src/parsing/parsing_utils.c \
 		src/parsing/validate_input.c \
+		src/bench/benchmark.c \
 		src/stack/stack_init_free.c\
 		src/stack/stack_utils.c \
 		src/operations/swap.c \
@@ -28,7 +29,8 @@ SRCS = src/parsing/parse_args.c \
 		src/operations/rotate.c \
 		src/operations/push.c \
 		src/algorithms/sort_complex.c \
-		src/utils/rotation.c
+		src/algorithms/sort_simple.c \
+		src/algorithms/sort_adaptive.c 
 all :
 	${MAKE} -C ${DIRLIBFT}
 	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT}

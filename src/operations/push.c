@@ -6,45 +6,67 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/09 17:52:33 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:35:12 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-// TODO: Move the top node from Sstack to the top of Fstack, updating both
-// stacks' links and handling empty stacks safely.
-void	pushStack(t_stack **Fstack, t_stack **Sstack)
+static void	pushStack(t_stack **Fstack, t_stack **Sstack)
 {
+	t_stack	*newNode;
+
+	if (*Fstack == NULL)
+		return ;
+	newNode = *Fstack;
+	if ((*Fstack)->next == (*Fstack))
+		*Fstack = NULL;
+	else
+	{
+		(*Fstack)->next->prev = newNode->prev;
+		*Fstack = newNode->next;
+		newNode->prev->next = *Fstack;
+	}
 	if (*Sstack == NULL)
 	{
-		return ;
+		*Sstack = newNode;
+		(*Sstack)->next = newNode;
+		(*Sstack)->prev = newNode;
 	}
-	(*Fstack)->value = (*Sstack)->value;
+	else
+	{
+		newNode->next = (*Sstack);
+		newNode->prev = (*Sstack)->prev;
+		newNode->prev->next = newNode;
+		(*Sstack)->prev = newNode;
+		*Sstack = newNode;
+	}
 }
 
-// TODO: Push the top node of stackB onto stackA; print and count pa only
-// when a node was moved.
-void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench)
+void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 {
-	pushStack(stackA, stackB);
-	if (bench)
+	if (*stackB == NULL)
+		return ;
+	pushStack(stackB, stackA);
+	if (is_bench)
 	{
 		bench->pa++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "pa");
+	else
+		ft_printf("pb\n");
 }
 
-// TODO: Push the top node of stackA onto stackB; print and count pb only
-// when a node was moved.
-void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench)
+void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 {
+	if (*stackA == NULL)
+		return ;
 	pushStack(stackA, stackB);
-	if (bench)
+	if (is_bench)
 	{
 		bench->pb++;
 		bench->total++;
 	}
-	ft_printf("%s\n", "pb");
+	else
+		ft_printf("pb\n");
 }

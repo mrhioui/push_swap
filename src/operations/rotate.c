@@ -6,41 +6,50 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:06:25 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/09 13:05:47 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/19 19:12:04 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-void	ra(t_stack **a, t_bench *bench)
+static void	rotate_stack(t_stack **stack)
+{
+	if (!stack || !*stack || !(*stack)->next || (*stack)->next == *stack)
+		return ;
+	*stack = (*stack)->next;
+}
+
+void	ra(t_stack **a, t_bench *bench, int is_bench)
 {
 	if (!a || !*a || !(*a)->next || (*a)->next == *a)
 		return ;
 	rotate_stack(a);
-	if (bench)
+	if (is_bench)
 	{
 		bench->ra++;
 		bench->total++;
 	}
-	write(1, "ra\n", 3);
+	else
+		ft_printf("ra\n");
 }
 
-void	rb(t_stack **b, t_bench *bench)
+void	rb(t_stack **b, t_bench *bench, int is_bench)
 {
 	if (!b || !*b || !(*b)->next || (*b)->next == *b)
 		return ;
 	rotate_stack(b);
-	if (bench)
+	if (is_bench)
 	{
 		bench->rb++;
 		bench->total++;
 	}
-	write(1, "rb\n", 3);
+	else
+		ft_printf("rb\n");
 }
 
-void	rr(t_stack **a, t_stack **b, t_bench *bench)
+void	rr(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 {
-	int	rotated;
+	int rotated;
 
 	rotated = 0;
 	if (a && *a && (*a)->next && (*a)->next != *a)
@@ -55,10 +64,11 @@ void	rr(t_stack **a, t_stack **b, t_bench *bench)
 	}
 	if (!rotated)
 		return ;
-	if (bench)
+	if (is_bench)
 	{
 		bench->rr++;
 		bench->total++;
 	}
-	write(1, "rr\n", 3);
+	else
+		ft_printf("rr\n");
 }

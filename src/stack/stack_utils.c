@@ -6,11 +6,18 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:42:52 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/10 10:34:00 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/19 18:37:40 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
+static int	is_valid_rank(t_stack *stack, int rank)
+{
+	if (stack->rank == -1 || stack->rank != rank)
+		return (0);
+	return (1);
+}
 
 void	assign_ranks(t_stack *stack)
 {
@@ -21,19 +28,23 @@ void	assign_ranks(t_stack *stack)
 	if (!stack)
 		return ;
 	current = stack;
-	do
+	while (current)
 	{
 		rank = 0;
 		scan = stack;
-		do
+		while (scan)
 		{
 			if (scan->value < current->value)
 				rank++;
 			scan = scan->next;
-		} while (scan && scan != stack);
+			if (scan == stack)
+				break ;
+		}
 		current->rank = rank;
 		current = current->next;
-	} while (current && current != stack);
+		if (current == stack)
+			break ;
+	}
 }
 
 int	stack_is_sorted(t_stack *stack)
@@ -45,13 +56,14 @@ int	stack_is_sorted(t_stack *stack)
 		return (1);
 	head = stack;
 	rank = 0;
-	do
+	while (1)
 	{
-		if (stack->rank == -1 || rank != stack->rank)
+		if (!is_valid_rank(stack, rank++))
 			return (0);
-		rank++;
 		stack = stack->next;
-	} while (stack && stack != head);
+		if (!stack || stack == head)
+			break ;
+	}
 	return (1);
 }
 
@@ -64,10 +76,12 @@ int	stack_size(t_stack *stack)
 		return (0);
 	head = stack;
 	size = 0;
-	do
+	while (1)
 	{
 		size++;
 		stack = stack->next;
-	} while (stack && stack != head);
+		if (stack == head)
+			break ;
+	}
 	return (size);
 }

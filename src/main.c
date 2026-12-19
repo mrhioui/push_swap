@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/17 19:21:34 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/19 22:34:48 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,10 +21,8 @@ void	check_algo(t_stack **stack_a, t_stack **stack_b, t_bench *bench,
 		sort_complex(stack_a, stack_b, bench, flags->bench);
 	else if (flags->medium)
 		ft_printf("medium");
-	else if (flags->simple)
-		ft_printf("simple");
 	else
-		sort_complex(stack_a, stack_b, bench, flags->bench);
+		simple_sort(stack_a, stack_b, bench, flags->bench);
 }
 
 static void	free_all(int *numbers, t_flags *flags, t_bench *bench,
@@ -49,12 +47,12 @@ static int	init_program(int *numbers, int count, t_bench **bench,
 
 int	main(int ac, char **av)
 {
-	int		count;
-	int		*numbers;
-	t_flags	*flags;
-	t_bench	*bench;
-	t_stack	*stack_a;
-	t_stack	*stack_b;
+	int count;
+	int *numbers;
+	t_flags *flags;
+	t_bench *bench;
+	t_stack *stack_a;
+	t_stack *stack_b;
 
 	flags = NULL;
 	numbers = NULL;
