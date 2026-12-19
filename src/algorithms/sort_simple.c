@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/16 22:39:17 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/18 21:51:51 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -87,9 +87,6 @@ void debug_stacks(t_stack *a, t_stack *b)
 	printf("\n");
 }
 
-
-
-
 static int	min_position(t_stack *stack, int size)
 {
 	int	i;
@@ -134,6 +131,7 @@ static void	push_min(t_stack **stackA, t_stack **stackB, int size, t_bench *benc
 		}
 	}
 	pb(stackA, stackB, bench);
+	
 }
 
 void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench)

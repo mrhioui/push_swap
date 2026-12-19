@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/16 22:41:38 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/18 23:26:47 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -35,6 +35,7 @@ void	print_rank(t_stack *head)
 	}
 	printf("\n");
 }
+
 void print_stack(t_stack *stack)
 {
 	int i;
@@ -57,7 +58,6 @@ void print_stack(t_stack *stack)
 int count=0;
 int	main(int ac, char **av)
 {
-
 	t_stack *stackA;
 	t_stack *stackB;
 	// int av[] =
@@ -78,7 +78,8 @@ int	main(int ac, char **av)
 	Parsing(&stackA, &av[1], ac-1);
 	// printf("\n--- STACK A ---\n");
 	// print_stack(stackA);
-	simple_sort(&stackA, &stackB, NULL);
+	//simple_sort(&stackA, &stackB, NULL);
+	sort_medium(&stackA, &stackB, NULL);
 	printf("operation:%d\n",count);
 	printf("\n--- STACK A ---\n");
 	print_stack(stackA);
@@ -86,5 +87,4 @@ int	main(int ac, char **av)
 	print_stack(stackB);
 	stack_free(&stackA);
 	return (0);
-
 }

@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/16 22:27:57 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/18 19:11:48 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -60,8 +60,9 @@ void				Parsing(t_stack **stack, char **av, int ac);
 
 // algorithms
 void				sort_complex(t_stack **a, t_stack **b, t_bench *bench);
-void				bubble_sort(t_stack **stackA, t_stack **stackB, int ac);
 void				simple_sort(t_stack **a, t_stack **b, t_bench *bench);
+void				sort_medium(t_stack **stackA, t_stack **stackB, t_bench *bench);
+
 // Opirations
 void				ra(t_stack **a, t_bench *bench);
 void				rb(t_stack **b, t_bench *bench);
