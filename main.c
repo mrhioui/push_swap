@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/21 12:20:57 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:48:07 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,9 +82,9 @@ int	main(int ac, char **av)
 	// print_stack(stackA);
 	//simple_sort(&stackA, &stackB, NULL);
 	sort_medium(&stackA, &stackB, NULL);
-	printf("operation:%d\n",count);
 	printf("\n--- STACK A ---\n");
 	print_stack(stackA);
+	printf("operation:%d\n",count);
 	printf("\n--- STACK B ---\n");
 	print_stack(stackB);
 	stack_free(&stackA);

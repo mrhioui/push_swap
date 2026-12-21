@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/21 14:04:13 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:59:37 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -33,6 +33,33 @@ static void printstack(t_stack *stack)
 	}
 }
 
+void sort_threeB(t_stack **stack)
+{
+	int first;
+	int second;
+	int third;
+
+	first = (*stack)->rank;
+	second = (*stack)->next->rank;
+	third = (*stack)->prev->rank;
+	if (first < second && second < third)
+	{
+		sb(stack, NULL);
+		rrb(stack, NULL);
+	}
+	if (first < second && second > third && first < third)
+		rb(stack, NULL);
+	if (first > second && second < third && first < third)
+		rrb(stack, NULL);
+	if (first < second && second > third && first > third)
+		sb(stack, NULL);
+	if (first > second && second < third && first > third)
+	{
+		sb(stack, NULL);
+		rb(stack, NULL);
+	}
+}
+
 static void debug_stacks(t_stack *a, t_stack *b)
 {
 	printf("\n--- A ---\n");
@@ -43,7 +70,7 @@ static void debug_stacks(t_stack *a, t_stack *b)
 	printf("\n");
 }
 
-static int	max_pos(t_stack *satck, int size)
+int	max_pos(t_stack *satck, int size)
 {
 	t_stack	*cur;
 	int		i;
@@ -90,9 +117,35 @@ void	sort_a(t_stack **stackA, t_stack **stackB, t_bench *bench, int chunk)
 		}
 		else
 			ra(stackA, bench);
+		if((*stackB) && (*stackB)->rank<(*stackB)->next->rank)
+			sb(stackB, bench);
+		//debug_stacks(*stackA,*stackB);
+		// if (i==4)
+		// 	break;
 	}
 }
 
+// static int	min_position(t_stack *stack, int size)
+// {
+// 	int	i;
+// 	int	pos;
+// 	int	min;
+
+// 	i = 0;
+// 	pos = 0;
+// 	min = stack->rank;
+// 	while (i < size)
+// 	{
+// 		if (stack->rank < min)
+// 		{
+// 			min = stack->rank;
+// 			pos = i;
+// 		}
+// 		stack = stack->next;
+// 		i++;
+// 	}
+// 	return (pos);
+// }
 
 void	sort_b(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
@@ -102,7 +155,8 @@ void	sort_b(t_stack **stackA, t_stack **stackB, t_bench *bench)
     size = stack_size(*stackB);
 	while (*stackB)
 	{
-		pos = max_pos(*stackB, size);
+		
+		pos = max_pos(*stackB,size);
 		if (pos <= size / 2)
 			while (pos > 0)
 			{   
@@ -130,9 +184,9 @@ void sort_medium(t_stack **stackA, t_stack **stackB, t_bench *bench)
 	chunk = sqrt(stack_size(*stackA));
 	if (chunk < 1)
 		chunk = 1;
-    debug_stacks(*stackA,*stackB);
+    // debug_stacks(*stackA,*stackB);
 	sort_a(stackA, stackB, bench, chunk);
-	debug_stacks(*stackA,*stackB);
+	// debug_stacks(*stackA,*stackB);
     sort_b(stackA, stackB, bench);
     debug_stacks(*stackA,*stackB);
 }
