@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:05:00 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/19 18:33:56 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/21 20:34:17 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -51,9 +51,9 @@ t_stack	*stack_init(int *numbers, int count)
 	head = NULL;
 	tail = NULL;
 	i = 0;
-	while (i <= count && append_node(&head, &tail, numbers[i]))
+	while (i < count && append_node(&head, &tail, numbers[i]))
 		i++;
-	if (i <= count)
+	if (i < count)
 		return (stack_free(head), NULL);
 	if (head)
 	{
