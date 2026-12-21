@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/19 00:38:15 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/21 14:04:13 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,155 +43,96 @@ static void debug_stacks(t_stack *a, t_stack *b)
 	printf("\n");
 }
 
-// static void sort_threeA(t_stack **stack)
-// {
-// 	int first;
-// 	int second;
-// 	int third;
-
-// 	first = (*stack)->rank;
-// 	second = (*stack)->next->rank;
-// 	third = (*stack)->prev->rank;
-
-// 	if (first > second && second < third && first < third)
-// 		sa(stack, NULL);
-// 	else if  (first > second && second > third)
-// 	{
-// 		sa(stack, NULL);
-// 		rra(stack, NULL);
-// 	}
-// 	else if  (first > second && second < third && first > third)
-// 		ra(stack, NULL);
-// 	else if  (first < second && second > third && first < third)
-// 	{
-// 		sa(stack, NULL);
-// 		ra(stack, NULL);
-// 	}
-// 	else if  (first < second && second > third && first > third)
-// 		rra(stack, NULL);
-// }
-
-void sort_threeB(t_stack **stack)
+static int	max_pos(t_stack *satck, int size)
 {
-	int first;
-	int second;
-	int third;
+	t_stack	*cur;
+	int		i;
+	int		pos;
+	int		max;
 
-	first = (*stack)->rank;
-	second = (*stack)->next->rank;
-	third = (*stack)->prev->rank;
-	if (first < second && second < third)
-	{
-		sb(stack, NULL);
-		rrb(stack, NULL);
-	}
-	else if (first < second && second > third && first < third)
-		rb(stack, NULL);
-	else if (first > second && second < third && first < third)
-		rrb(stack, NULL);
-	else if (first < second && second > third && first > third)
-		sb(stack, NULL);
-	else if (first > second && second < third && first > third)
-	{
-		sb(stack, NULL);
-		rb(stack, NULL);
-	}
-}
-static int	min_position(t_stack *stack, int size)
-{
-	int	i;
-	int	pos;
-	int	min;
-
-	i = 0;
+	cur = satck;
+	max = satck->rank;
 	pos = 0;
-	min = stack->rank;
+	i = 0;
 	while (i < size)
 	{
-		if (stack->rank < min)
+		if (cur->rank > max)
 		{
-			min = stack->rank;
+			max = cur->rank;
 			pos = i;
 		}
-		stack = stack->next;
+		cur = cur->next;
 		i++;
 	}
 	return (pos);
 }
 
-// static int	position(t_stack *stack, int size, int start, int end)
-// {
-// 	int	i;
-// 	int	pos;
-// 	int	min;
 
-// 	i = 0;
-// 	pos = 0;
-// 	min = stack->rank;
-// 	while (i < size)
-// 	{
-// 		if (stack->rank < min)
-// 		{
-// 			min = stack->rank;
-// 			pos = i;
-// 		}
-// 		stack = stack->next;
-// 		i++;
-// 	}
-// 	return (pos);
-// }
-
-static void	push_min(t_stack **stackA, t_stack **stackB, int size, t_bench *bench)
+void	sort_a(t_stack **stackA, t_stack **stackB, t_bench *bench, int chunk)
 {
+	int	i;
+    int size;
+
+    size = stack_size(*stackA);
+	i = 0;
+	while (*stackA)
+	{
+		if ((*stackA)->rank <= i)
+		{
+			pb(stackA, stackB, bench);
+			rb(stackB, bench);
+			i++;
+		}
+		else if ((*stackA)->rank <= i + chunk)
+		{
+			pb(stackA, stackB, bench);
+			i++;
+		}
+		else
+			ra(stackA, bench);
+	}
+}
+
+
+void	sort_b(t_stack **stackA, t_stack **stackB, t_bench *bench)
+{
+	int	size;
 	int	pos;
 
-	pos = min_position(*stackA, size);
-	if (pos <= size / 2)
+    size = stack_size(*stackB);
+	while (*stackB)
 	{
-		while (pos > 0)
-		{	
-			ra(stackA, bench);
-			pos--;
+		pos = max_pos(*stackB, size);
+		if (pos <= size / 2)
+			while (pos > 0)
+			{   
+                rb(stackB, bench);
+                pos--;
+            }
+		else
+		{
+			pos = size - pos;
+			while (pos > 0)
+            {   
+                rrb(stackB, bench);
+                pos--;
+            }
 		}
+		pa(stackA, stackB, bench);
+        size--;
 	}
-	else
-	{
-		while (pos < size)
-		{	
-			rra(stackA, bench);
-			pos++;
-		}
-	}
-	pb(stackA, stackB, bench);
-	
 }
 
 void sort_medium(t_stack **stackA, t_stack **stackB, t_bench *bench)
 {
-	int size;
-	int sqroot;
-	int i;
+	int	chunk;
 
-
-	size = stack_size(*stackA);
-	sqroot = sqrt(size);
-	i = 0;
-	
-	sqroot = sqrt(size);
-	//sort_threeA(stackA);
-	debug_stacks(*stackA, *stackB);
-	while (*stackA)
-	{
-		i = 0;
-		//printf("sqroot:%d,size:%d\n",sqroot,size);
-		while (i < sqroot&& *stackA)
-		{
-			push_min(stackA,stackB,size,bench);
-			i++;
-			size--;
-		}
-		debug_stacks(*stackA, *stackB);
-	}
-	while(*stackB)	
-		pa(stackA,stackB,bench);
+	chunk = sqrt(stack_size(*stackA));
+	if (chunk < 1)
+		chunk = 1;
+    debug_stacks(*stackA,*stackB);
+	sort_a(stackA, stackB, bench, chunk);
+	debug_stacks(*stackA,*stackB);
+    sort_b(stackA, stackB, bench);
+    debug_stacks(*stackA,*stackB);
 }

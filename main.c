@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/18 23:26:47 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/21 12:20:57 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -55,7 +55,9 @@ void print_stack(t_stack *stack)
 		i++;
 	}
 }
+
 int count=0;
+
 int	main(int ac, char **av)
 {
 	t_stack *stackA;
