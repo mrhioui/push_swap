@@ -3,14 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-<<<<<<< Updated upstream
-/*   Updated: 2026/12/22 12:44:46 by morhioui         ###   ########.fr       */
-=======
-/*   Updated: 2026/12/21 17:07:10 by morhioui         ###   ########.fr       */
->>>>>>> Stashed changes
+/*   Updated: 2026/12/22 17:20:38 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 

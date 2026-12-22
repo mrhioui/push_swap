@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:42:52 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 17:11:26 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:19:52 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,7 +69,6 @@ int	stack_is_sorted(t_stack *stack)
 
 int stack_size(t_stack *stack)
 {
-<<<<<<< HEAD
 	int		size;
 	t_stack	*head;
 
@@ -85,17 +84,4 @@ int stack_size(t_stack *stack)
 			break ;
 	}
 	return (size);
-=======
-    int size;
-	t_stack *first;
-    
-	first = stack;
-	size = 1;
-    while (stack->next!=first)
-    {
-        size++;
-        stack = stack->next;
-    }
-    return (size);
->>>>>>> SimpleMediumSort
 }
