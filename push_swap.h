@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/19 22:35:01 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:13:16 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,7 +16,7 @@
 # include "libft/ft_printf.h"
 # include "libft/libft.h"
 # include <limits.h>
-# include <stdio.h>
+# include <math.h>
 # include <stdlib.h>
 
 typedef struct s_stack
@@ -81,9 +81,12 @@ void				rrb(t_stack **b, t_bench *bench, int is_bench);
 void				rrr(t_stack **a, t_stack **b, t_bench *bench, int is_bench);
 void				sa(t_stack **stackA, t_bench *bench, int is_bench);
 void				sb(t_stack **stackB, t_bench *bench, int is_bench);
-void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench);
-void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench);
-void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench);
+void				ss(t_stack **stackA, t_stack **stackB, t_bench *bench,
+						int is_bench);
+void				pa(t_stack **stackA, t_stack **stackB, t_bench *bench,
+						int is_bench);
+void				pb(t_stack **stackA, t_stack **stackB, t_bench *bench,
+						int is_bench);
 
 // algorithms
 void				simple_sort(t_stack **a, t_stack **b, t_bench *bench,
@@ -93,6 +96,8 @@ void				sort_complex(t_stack **a, t_stack **b, t_bench *bench,
 double				compute_disorder(t_stack *a);
 void				sort_adaptive(t_stack **a, t_stack **b, t_bench *bench,
 						int is_bench);
+void				sort_medium(t_stack **stackA, t_stack **stackB,
+						t_bench *bench, int is_bench);
 
 // Benchmark
 t_bench				*bench_init(void);

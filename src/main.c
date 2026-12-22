@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/19 22:34:48 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 11:15:46 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -20,7 +20,7 @@ void	check_algo(t_stack **stack_a, t_stack **stack_b, t_bench *bench,
 	else if (flags->complex)
 		sort_complex(stack_a, stack_b, bench, flags->bench);
 	else if (flags->medium)
-		ft_printf("medium");
+		sort_medium(stack_a, stack_b, bench, flags->bench);
 	else
 		simple_sort(stack_a, stack_b, bench, flags->bench);
 }

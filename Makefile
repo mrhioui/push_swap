@@ -6,7 +6,7 @@
 #    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/19 18:41:16 by morhioui         ###   ########.fr        #
+#    Updated: 2026/12/22 11:29:16 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -28,12 +28,13 @@ SRCS = src/parsing/parsing_utils.c \
 		src/operations/reverse_rotate.c \
 		src/operations/rotate.c \
 		src/operations/push.c \
-		src/algorithms/sort_complex.c \
 		src/algorithms/sort_simple.c \
+		src/algorithms/sort_medium.c \
+		src/algorithms/sort_complex.c \
 		src/algorithms/sort_adaptive.c 
 all :
 	${MAKE} -C ${DIRLIBFT}
-	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT}
+	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT} -lm
 
 clean:
 	$(MAKE) -C $(DIRLIBFT) clean
