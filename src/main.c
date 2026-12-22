@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 18:20:14 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/22 22:55:33 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -59,15 +59,15 @@ int	main(int ac, char **av)
 	bench = NULL;
 	stack_a = NULL;
 	stack_b = NULL;
-	if (ac < 2)
-		return (write(2,"Error\n",6));
+	if (ac < 3)
+		return (write(2, "Error\n", 6));
 	count = parsing(av, ac, &numbers, &flags);
 	if (!count)
-		return (write(2,"Error\n",6));
+		return (write(2, "Error\n", 6));
 	if (!init_program(numbers, count, &bench, &stack_a))
 	{
 		free_all(numbers, flags, bench, stack_a, stack_b);
-		return (write(2,"Error\n",6));
+		return (write(2, "Error\n", 6));
 	}
 	check_algo(&stack_a, &stack_b, bench, flags);
 	if (flags->bench)
