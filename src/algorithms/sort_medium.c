@@ -3,41 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/22 12:35:30 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:07:02 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-// static void	sort_threeB(t_stack **stack)
-// {
-// 	int	first;
-// 	int	second;
-// 	int	third;
-
-// 	first = (*stack)->rank;
-// 	second = (*stack)->next->rank;
-// 	third = (*stack)->prev->rank;
-// 	if (first < second && second < third)
-// 	{
-// 		sb(stack, NULL);
-// 		rrb(stack, NULL);
-// 	}
-// 	if (first < second && second > third && first < third)
-// 		rb(stack, NULL);
-// 	if (first > second && second < third && first < third)
-// 		rrb(stack, NULL);
-// 	if (first < second && second > third && first > third)
-// 		sb(stack, NULL);
-// 	if (first > second && second < third && first > third)
-// 	{
-// 		sb(stack, NULL);
-// 		rb(stack, NULL);
-// 	}
-// }
 
 static int	max_pos(t_stack *satck, int size)
 {

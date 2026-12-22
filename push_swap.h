@@ -3,21 +3,25 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 11:13:16 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 17:08:49 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
+# define GREEN   "\033[32m"
 # include "libft/ft_printf.h"
 # include "libft/libft.h"
 # include <limits.h>
 # include <math.h>
 # include <stdlib.h>
+
+
+extern int count;
 
 typedef struct s_stack
 {
