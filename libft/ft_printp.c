@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   ft_printp.c                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 19:29:39 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/04 23:23:07 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:30:03 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
-
 
 int	ft_printp(va_list *arg)
 {

@@ -6,32 +6,32 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/19 22:35:19 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:37:28 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-static void	swapStack(t_stack **stack)
+static void	swap_stack(t_stack **stack)
 {
-	int	valueA;
-	int	tmpRank;
+	int	valuea;
+	int	tmp_rank;
 
 	if (*stack == NULL || (*stack)->next == NULL)
 		return ;
-	valueA = (*stack)->value;
-	tmpRank = (*stack)->rank;
+	valuea = (*stack)->value;
+	tmp_rank = (*stack)->rank;
 	(*stack)->value = (*stack)->next->value;
 	(*stack)->rank = (*stack)->next->rank;
-	(*stack)->next->value = valueA;
-	(*stack)->next->rank = tmpRank;
+	(*stack)->next->value = valuea;
+	(*stack)->next->rank = tmp_rank;
 }
 
 void	sa(t_stack **stackA, t_bench *bench, int is_bench)
 {
 	if (*stackA == NULL || (*stackA)->next == NULL)
 		return ;
-	swapStack(stackA);
+	swap_stack(stackA);
 	if (is_bench)
 	{
 		bench->sa++;
@@ -45,7 +45,7 @@ void	sb(t_stack **stackB, t_bench *bench, int is_bench)
 {
 	if (*stackB == NULL || (*stackB)->next == NULL)
 		return ;
-	swapStack(stackB);
+	swap_stack(stackB);
 	if (is_bench)
 	{
 		bench->sb++;
@@ -60,8 +60,8 @@ void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 	if ((*stackA == NULL && (*stackA)->next == NULL) || (*stackB == NULL
 			&& (*stackB)->next == NULL))
 		return ;
-	swapStack(stackA);
-	swapStack(stackB);
+	swap_stack(stackA);
+	swap_stack(stackB);
 	if (is_bench)
 	{
 		bench->ss++;

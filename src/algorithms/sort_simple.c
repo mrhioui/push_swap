@@ -6,13 +6,13 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/21 20:04:02 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:33:32 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
 
-static void	sort_threeA(t_stack **stack, t_bench *bench, int is_bench)
+static void	sort_threea(t_stack **stack, t_bench *bench, int is_bench)
 {
 	int	first;
 	int	second;
@@ -86,9 +86,9 @@ static void	push_min(t_stack **stackA, t_stack **stackB, int size,
 	pb(stackA, stackB, bench, is_bench);
 }
 
-static int is_sorted(t_stack *stack)
+static int	is_sorted(t_stack *stack)
 {
-	t_stack *first;
+	t_stack	*first;
 
 	if (!stack)
 		return (1);
@@ -105,8 +105,9 @@ static int is_sorted(t_stack *stack)
 void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		int is_bench)
 {
-	int size;
-	double disorder;
+	int		size;
+	double	disorder;
+
 	disorder = compute_disorder(*stackA);
 	if (is_bench)
 	{
@@ -119,7 +120,7 @@ void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench,
 	while (size > 3)
 		push_min(stackA, stackB, size--, bench, is_bench);
 	if (size == 3)
-		sort_threeA(stackA, bench, is_bench);
+		sort_threea(stackA, bench, is_bench);
 	else if ((*stackA)->rank > (*stackA)->next->rank)
 		sa(stackA, bench, is_bench);
 	while (*stackB)

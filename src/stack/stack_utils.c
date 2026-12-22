@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:42:52 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/19 18:37:40 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:36:15 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,8 +69,8 @@ int	stack_is_sorted(t_stack *stack)
 
 int	stack_size(t_stack *stack)
 {
-	t_stack *head;
-	int size;
+	int		size;
+	t_stack	*head;
 
 	if (!stack)
 		return (0);

@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/22 11:18:52 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:35:30 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,6 @@ static void	sort_a(t_stack **stackA, t_stack **stackB, t_bench *bench,
 {
 	int	i;
 
-	// int	size;
-	// size = stack_size(*stackA);
 	i = 0;
 	while (*stackA)
 	{
@@ -88,9 +86,6 @@ static void	sort_a(t_stack **stackA, t_stack **stackB, t_bench *bench,
 			ra(stackA, bench, is_bench);
 		if ((*stackB) && (*stackB)->rank < (*stackB)->next->rank)
 			sb(stackB, bench, is_bench);
-		// debug_stacks(*stackA,*stackB);
-		// if (i==4)
-		// 	break ;
 	}
 }
 
@@ -127,8 +122,8 @@ static void	sort_b(t_stack **stackA, t_stack **stackB, t_bench *bench,
 void	sort_medium(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		int is_bench)
 {
-	int chunk;
-	double disorder;
+	int		chunk;
+	double	disorder;
 
 	disorder = compute_disorder(*stackA);
 	if (is_bench)

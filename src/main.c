@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 11:15:46 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:44:46 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,12 +47,12 @@ static int	init_program(int *numbers, int count, t_bench **bench,
 
 int	main(int ac, char **av)
 {
-	int count;
-	int *numbers;
-	t_flags *flags;
-	t_bench *bench;
-	t_stack *stack_a;
-	t_stack *stack_b;
+	int		count;
+	int		*numbers;
+	t_flags	*flags;
+	t_bench	*bench;
+	t_stack	*stack_a;
+	t_stack	*stack_b;
 
 	flags = NULL;
 	numbers = NULL;
@@ -60,14 +60,14 @@ int	main(int ac, char **av)
 	stack_a = NULL;
 	stack_b = NULL;
 	if (ac <= 2)
-		return (ft_printf("Error\n"), 1);
+		return (ft_printf("Error\n"), 2);
 	count = parsing(av, ac, &numbers, &flags);
 	if (!count)
-		return (ft_printf("Error\n"), 1);
+		return (ft_printf("Error\n"), 2);
 	if (!init_program(numbers, count, &bench, &stack_a))
 	{
 		free_all(numbers, flags, bench, stack_a, stack_b);
-		return (ft_printf("Error\n"), 1);
+		return (ft_printf("Error\n"), 2);
 	}
 	check_algo(&stack_a, &stack_b, bench, flags);
 	if (flags->bench)

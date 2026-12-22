@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/19 19:13:14 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:40:13 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -49,7 +49,7 @@ void	rrb(t_stack **b, t_bench *bench, int is_bench)
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 {
-	int rotated;
+	int	rotated;
 
 	rotated = 0;
 	if (a && *a && (*a)->next && (*a)->next != *a)

@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:05:00 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/21 20:34:17 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 12:35:56 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,7 +66,7 @@ t_stack	*stack_init(int *numbers, int count)
 
 void	stack_free(t_stack *stack)
 {
-	t_stack *tmp;
+	t_stack	*tmp;
 
 	if (stack && stack->prev && stack->prev->next == stack)
 		stack->prev->next = NULL;
