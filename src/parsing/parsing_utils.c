@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   parsing_utils.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:19:44 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/17 19:19:23 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:11:36 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,6 +29,8 @@ int	is_valid_number(char *str)
 	limit = INT_MAX;
 	if (sign == -1)
 		limit = (long)INT_MAX + 1;
+	if (!*str)
+		return (0);
 	while (*str >= '0' && *str <= '9')
 	{
 		if (nb > (limit - (*str - '0')) / 10)

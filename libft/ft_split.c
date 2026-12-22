@@ -6,12 +6,11 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/30 18:54:37 by haghomar          #+#    #+#             */
-/*   Updated: 2026/11/07 16:26:14 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/22 18:14:32 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "libft.h"
-
 static size_t	ft_word_count(char const *s, char c)
 {
 	size_t	i;
