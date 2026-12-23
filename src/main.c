@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/23 15:02:22 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/23 21:27:41 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -68,8 +68,8 @@ int	main(int ac, char **av)
 	numbers = NULL;
 	bench = NULL;
 	stack_a = NULL;
-	if (ac < 3)
-		return (write(2, "Error\n", 6));
+	if (ac < 2)
+		return (0);
 	ac = parsing(av, ac, &numbers, &flags);
 	if (!ac)
 		return (write(2, "Error\n", 6));
