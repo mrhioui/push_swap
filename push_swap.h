@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/23 21:43:51 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/23 22:20:19 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -104,5 +104,5 @@ t_bench				*bench_init(void);
 void				print_benchmark(t_bench *bench);
 
 // Utils 
-int	ft_sqrt(int nb);
+int					ft_sqrt(int nb);
 #endif
