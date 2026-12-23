@@ -3,14 +3,15 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/23 15:09:12 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/23 21:33:18 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
 
 static void	sort_threea(t_stack **stack, t_bench *bench, int is_bench)
 {

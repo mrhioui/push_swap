@@ -31,10 +31,11 @@ SRCS = src/parsing/parsing_utils.c \
 		src/algorithms/sort_simple.c \
 		src/algorithms/sort_medium.c \
 		src/algorithms/sort_complex.c \
-		src/algorithms/sort_adaptive.c 
+		src/algorithms/sort_adaptive.c \
+		src/utils/utils_func.c
 all :
 	${MAKE} -C ${DIRLIBFT}
-	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT} -lm
+	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT}
 
 clean:
 	$(MAKE) -C $(DIRLIBFT) clean

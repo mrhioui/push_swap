@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/23 14:21:43 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/23 21:43:51 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@
 # include "libft/ft_printf.h"
 # include "libft/libft.h"
 # include <limits.h>
-# include <math.h>
 # include <stdlib.h>
 
 typedef struct s_stack
@@ -104,4 +103,6 @@ void				sort_medium(t_stack **stackA, t_stack **stackB,
 t_bench				*bench_init(void);
 void				print_benchmark(t_bench *bench);
 
+// Utils 
+int	ft_sqrt(int nb);
 #endif
