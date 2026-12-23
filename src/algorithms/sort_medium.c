@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/22 17:07:02 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:23:56 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
-
 
 static int	max_pos(t_stack *satck, int size)
 {
@@ -74,11 +73,13 @@ static void	sort_b(t_stack **stackA, t_stack **stackB, t_bench *bench,
 	{
 		pos = max_pos(*stackB, size);
 		if (pos <= size / 2)
+		{
 			while (pos > 0)
 			{
 				rb(stackB, bench, is_bench);
 				pos--;
 			}
+		}
 		else
 		{
 			pos = size - pos;

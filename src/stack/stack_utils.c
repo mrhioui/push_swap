@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   stack_utils.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:42:52 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 17:19:52 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/23 14:24:23 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -67,7 +67,7 @@ int	stack_is_sorted(t_stack *stack)
 	return (1);
 }
 
-int stack_size(t_stack *stack)
+int	stack_size(t_stack *stack)
 {
 	int		size;
 	t_stack	*head;
