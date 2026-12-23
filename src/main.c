@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 22:55:33 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:02:22 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -26,13 +26,12 @@ void	check_algo(t_stack **stack_a, t_stack **stack_b, t_bench *bench,
 }
 
 static void	free_all(int *numbers, t_flags *flags, t_bench *bench,
-		t_stack *stack_a, t_stack *stack_b)
+		t_stack *stack_a)
 {
 	free(numbers);
 	free(flags);
 	free(bench);
 	stack_free(stack_a);
-	stack_free(stack_b);
 }
 
 static int	init_program(int *numbers, int count, t_bench **bench,
@@ -45,33 +44,40 @@ static int	init_program(int *numbers, int count, t_bench **bench,
 	return (*stack_a != NULL);
 }
 
+static void	run_and_free(int *numbers, t_flags *flags, t_bench *bench,
+		t_stack *stack_a)
+{
+	t_stack	*stack_b;
+
+	stack_b = NULL;
+	check_algo(&stack_a, &stack_b, bench, flags);
+	if (flags->bench)
+		print_benchmark(bench);
+	stack_free(stack_b);
+	free_all(numbers, flags, bench, stack_a);
+}
+
 int	main(int ac, char **av)
 {
-	int		count;
 	int		*numbers;
 	t_flags	*flags;
 	t_bench	*bench;
 	t_stack	*stack_a;
-	t_stack	*stack_b;
 
 	flags = NULL;
 	numbers = NULL;
 	bench = NULL;
 	stack_a = NULL;
-	stack_b = NULL;
 	if (ac < 3)
 		return (write(2, "Error\n", 6));
-	count = parsing(av, ac, &numbers, &flags);
-	if (!count)
+	ac = parsing(av, ac, &numbers, &flags);
+	if (!ac)
 		return (write(2, "Error\n", 6));
-	if (!init_program(numbers, count, &bench, &stack_a))
+	if (!init_program(numbers, ac, &bench, &stack_a))
 	{
-		free_all(numbers, flags, bench, stack_a, stack_b);
+		free_all(numbers, flags, bench, stack_a);
 		return (write(2, "Error\n", 6));
 	}
-	check_algo(&stack_a, &stack_b, bench, flags);
-	if (flags->bench)
-		print_benchmark(bench);
-	free_all(numbers, flags, bench, stack_a, stack_b);
+	run_and_free(numbers, flags, bench, stack_a);
 	return (0);
 }

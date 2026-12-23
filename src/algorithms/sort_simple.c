@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/22 17:18:49 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:09:12 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -62,7 +62,7 @@ static int	min_position(t_stack *stack, int size)
 }
 
 static void	push_min(t_stack **stackA, t_stack **stackB, int size,
-		t_bench *bench, int is_bench)
+		t_bench *bench)
 {
 	int	pos;
 
@@ -71,7 +71,7 @@ static void	push_min(t_stack **stackA, t_stack **stackB, int size,
 	{
 		while (pos > 0)
 		{
-			ra(stackA, bench, is_bench);
+			ra(stackA, bench, bench != NULL);
 			pos--;
 		}
 	}
@@ -79,11 +79,11 @@ static void	push_min(t_stack **stackA, t_stack **stackB, int size,
 	{
 		while (pos < size)
 		{
-			rra(stackA, bench, is_bench);
+			rra(stackA, bench, bench != NULL);
 			pos++;
 		}
 	}
-	pb(stackA, stackB, bench, is_bench);
+	pb(stackA, stackB, bench, bench != NULL);
 }
 
 static int	is_sorted(t_stack *stack)
@@ -118,7 +118,12 @@ void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		return ;
 	size = stack_size(*stackA);
 	while (size > 3)
-		push_min(stackA, stackB, size--, bench, is_bench);
+	{
+		if (is_bench)
+			push_min(stackA, stackB, size--, bench);
+		else
+			push_min(stackA, stackB, size--, NULL);
+	}
 	if (size == 3)
 		sort_threea(stackA, bench, is_bench);
 	else if ((*stackA)->rank > (*stackA)->next->rank)

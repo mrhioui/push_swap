@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/23 14:23:56 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/23 15:07:29 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,7 +37,7 @@ static int	max_pos(t_stack *satck, int size)
 }
 
 static void	sort_a(t_stack **stackA, t_stack **stackB, t_bench *bench,
-		int chunk, int is_bench)
+		int chunk)
 {
 	int	i;
 
@@ -46,19 +46,19 @@ static void	sort_a(t_stack **stackA, t_stack **stackB, t_bench *bench,
 	{
 		if ((*stackA)->rank <= i)
 		{
-			pb(stackA, stackB, bench, is_bench);
-			rb(stackB, bench, is_bench);
+			pb(stackA, stackB, bench, bench != NULL);
+			rb(stackB, bench, bench != NULL);
 			i++;
 		}
 		else if ((*stackA)->rank <= i + chunk)
 		{
-			pb(stackA, stackB, bench, is_bench);
+			pb(stackA, stackB, bench, bench != NULL);
 			i++;
 		}
 		else
-			ra(stackA, bench, is_bench);
+			ra(stackA, bench, bench != NULL);
 		if ((*stackB) && (*stackB)->rank < (*stackB)->next->rank)
-			sb(stackB, bench, is_bench);
+			sb(stackB, bench, bench != NULL);
 	}
 }
 
@@ -74,20 +74,14 @@ static void	sort_b(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		pos = max_pos(*stackB, size);
 		if (pos <= size / 2)
 		{
-			while (pos > 0)
-			{
+			while (pos-- > 0)
 				rb(stackB, bench, is_bench);
-				pos--;
-			}
 		}
 		else
 		{
 			pos = size - pos;
-			while (pos > 0)
-			{
+			while (pos-- > 0)
 				rrb(stackB, bench, is_bench);
-				pos--;
-			}
 		}
 		pa(stackA, stackB, bench, is_bench);
 		size--;
@@ -109,6 +103,9 @@ void	sort_medium(t_stack **stackA, t_stack **stackB, t_bench *bench,
 	chunk = sqrt(stack_size(*stackA));
 	if (chunk < 1)
 		chunk = 1;
-	sort_a(stackA, stackB, bench, chunk, is_bench);
+	if (is_bench)
+		sort_a(stackA, stackB, bench, chunk);
+	else
+		sort_a(stackA, stackB, NULL, chunk);
 	sort_b(stackA, stackB, bench, is_bench);
 }
