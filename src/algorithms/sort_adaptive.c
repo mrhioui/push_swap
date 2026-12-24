@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_adaptive.c                                    :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:22:30 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/19 20:41:33 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/24 15:07:13 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 	if (disorder < 0.2)
 		simple_sort(a, b, bench, is_bench);
 	else if (disorder >= 0.2 && disorder < 0.5)
-		ft_printf("medium\n");
+		sort_medium(a,b,bench,is_bench);
 	else if (disorder >= 0.5)
 		sort_complex(a, b, bench, is_bench);
 }
