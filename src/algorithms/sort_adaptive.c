@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:22:30 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/24 15:07:13 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/24 16:33:14 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -47,7 +47,7 @@ void	sort_adaptive(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 	if (disorder < 0.2)
 		simple_sort(a, b, bench, is_bench);
 	else if (disorder >= 0.2 && disorder < 0.5)
-		sort_medium(a,b,bench,is_bench);
+		sort_medium(a, b, bench, is_bench);
 	else if (disorder >= 0.5)
 		sort_complex(a, b, bench, is_bench);
 }
