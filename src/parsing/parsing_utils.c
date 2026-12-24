@@ -6,7 +6,7 @@
 /*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:19:44 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 18:11:36 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/24 22:34:49 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,6 +82,7 @@ void	free_nbrs(char **nbrs)
 	while (nbrs && nbrs[i])
 		free(nbrs[i++]);
 	free(nbrs);
+	nbrs = NULL;
 }
 
 int	has_duplicates(int *numbers, int count)
