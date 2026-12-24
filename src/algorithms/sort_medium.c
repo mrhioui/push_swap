@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/23 15:07:29 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/24 12:18:04 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -100,7 +100,7 @@ void	sort_medium(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		bench->disorder = disorder;
 		bench->stategy = "Medium / O(n√n)";
 	}
-	chunk = sqrt(stack_size(*stackA));
+	chunk = ft_sqrt(stack_size(*stackA));
 	if (chunk < 1)
 		chunk = 1;
 	if (is_bench)

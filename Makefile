@@ -6,7 +6,7 @@
 #    By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/22 17:11:44 by haghomar         ###   ########.fr        #
+#    Updated: 2026/12/24 12:19:21 by haghomar         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -31,7 +31,8 @@ SRCS = src/parsing/parsing_utils.c \
 		src/algorithms/sort_simple.c \
 		src/algorithms/sort_medium.c \
 		src/algorithms/sort_complex.c \
-		src/algorithms/sort_adaptive.c 
+		src/algorithms/sort_adaptive.c \
+		src/utils/utils_func.c
 all :
 	${MAKE} -C ${DIRLIBFT}
 	${CC} ${CFLAGS} ${NAME} ${SRCS} ${LIBFT} -o ${OUT} -lm
