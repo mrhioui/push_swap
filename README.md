@@ -17,7 +17,7 @@ make          # Build push_swap
 make bonus    # Build checker
 ```
 
-The bonus build requires `get_next_line.c`, `get_next_line_utils.c`, and `get_next_line.h` in `bonus/get_next_line/`. Git tracks that directory as a separate repository without a `.gitmodules` entry. If it is empty after cloning, place those three files there before running `make bonus`.
+The checker uses the bundled [get_next_line](bonus/get_next_line/) to read operations from standard input.
 
 Use `make clean` to remove object files, `make fclean` to remove compiled libraries and executables as well, or `make re` to rebuild the main program.
 
