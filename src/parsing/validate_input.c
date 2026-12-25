@@ -3,15 +3,14 @@
 /*                                                        :::      ::::::::   */
 /*   validate_input.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 20:36:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/22 17:11:19 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/25 02:42:22 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
-#include <limits.h>
 
 static t_flags	*flags_struct(void)
 {

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/24 19:02:49 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/25 04:42:02 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -86,22 +86,6 @@ static void	push_min(t_stack **stackA, t_stack **stackB, int size,
 	pb(stackA, stackB, bench, bench != NULL);
 }
 
-static int	is_sorted(t_stack *stack)
-{
-	t_stack	*first;
-
-	if (!stack)
-		return (1);
-	first = stack;
-	while (stack->next != first)
-	{
-		if (stack->rank > stack->next->rank)
-			return (0);
-		stack = stack->next;
-	}
-	return (1);
-}
-
 void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		int is_bench)
 {
@@ -114,7 +98,7 @@ void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		bench->disorder = disorder;
 		bench->stategy = "simple / O(n²)";
 	}
-	if (is_sorted(*stackA))
+	if (stack_is_sorted(*stackA))
 		return ;
 	size = stack_size(*stackA);
 	while (size > 3)

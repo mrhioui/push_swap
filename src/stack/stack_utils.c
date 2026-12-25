@@ -6,18 +6,11 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/08 01:42:52 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/23 14:24:23 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/25 04:42:45 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
-
-static int	is_valid_rank(t_stack *stack, int rank)
-{
-	if (stack->rank == -1 || stack->rank != rank)
-		return (0);
-	return (1);
-}
 
 void	assign_ranks(t_stack *stack)
 {
@@ -49,20 +42,16 @@ void	assign_ranks(t_stack *stack)
 
 int	stack_is_sorted(t_stack *stack)
 {
-	t_stack	*head;
-	int		rank;
+	t_stack	*first;
 
 	if (!stack)
 		return (1);
-	head = stack;
-	rank = 0;
-	while (1)
+	first = stack;
+	while (stack->next != first)
 	{
-		if (!is_valid_rank(stack, rank++))
+		if (stack->rank > stack->next->rank)
 			return (0);
 		stack = stack->next;
-		if (!stack || stack == head)
-			break ;
 	}
 	return (1);
 }

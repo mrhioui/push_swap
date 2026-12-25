@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   reverse_rotate.c                                   :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:16:21 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/22 17:09:43 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/25 02:30:04 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -29,8 +29,7 @@ void	rra(t_stack **a, t_bench *bench, int is_bench)
 		bench->rra++;
 		bench->total++;
 	}
-	else
-		ft_printf("rra\n");
+	ft_printf("rra\n");
 }
 
 void	rrb(t_stack **b, t_bench *bench, int is_bench)
@@ -43,8 +42,7 @@ void	rrb(t_stack **b, t_bench *bench, int is_bench)
 		bench->rrb++;
 		bench->total++;
 	}
-	else
-		ft_printf("rrb\n");
+	ft_printf("rrb\n");
 }
 
 void	rrr(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
@@ -69,6 +67,5 @@ void	rrr(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 		bench->rrr++;
 		bench->total++;
 	}
-	else
-		ft_printf("rrr\n");
+	ft_printf("rrr\n");
 }

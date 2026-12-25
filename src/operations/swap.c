@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   swap.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 02:37:11 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/22 17:10:52 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/25 02:30:22 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -37,8 +37,7 @@ void	sa(t_stack **stackA, t_bench *bench, int is_bench)
 		bench->sa++;
 		bench->total++;
 	}
-	else
-		ft_printf("sa\n");
+	ft_printf("sa\n");
 }
 
 void	sb(t_stack **stackB, t_bench *bench, int is_bench)
@@ -51,8 +50,7 @@ void	sb(t_stack **stackB, t_bench *bench, int is_bench)
 		bench->sb++;
 		bench->total++;
 	}
-	else
-		ft_printf("sb\n");
+	ft_printf("sb\n");
 }
 
 void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
@@ -67,6 +65,5 @@ void	ss(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 		bench->ss++;
 		bench->total++;
 	}
-	else
-		ft_printf("ss\n");
+	ft_printf("ss\n");
 }

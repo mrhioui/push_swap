@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:57:07 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/23 15:10:01 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/25 02:29:48 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,8 +58,7 @@ void	pa(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 		bench->pa++;
 		bench->total++;
 	}
-	else
-		ft_printf("pa\n");
+	ft_printf("pa\n");
 }
 
 void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
@@ -72,6 +71,5 @@ void	pb(t_stack **stackA, t_stack **stackB, t_bench *bench, int is_bench)
 		bench->pb++;
 		bench->total++;
 	}
-	else
-		ft_printf("pb\n");
+	ft_printf("pb\n");
 }
