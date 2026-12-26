@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:19:44 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/25 02:41:34 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/26 19:06:13 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -82,7 +82,6 @@ void	free_nbrs(char **nbrs)
 	while (nbrs && nbrs[i])
 		free(nbrs[i++]);
 	free(nbrs);
-	nbrs = NULL;
 }
 
 int	has_duplicates(int *numbers, int count)

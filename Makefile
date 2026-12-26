@@ -6,7 +6,7 @@
 #    By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+         #
 #                                                 +#+#+#+#+#+   +#+            #
 #    Created: 2026/12/05 17:53:57 by haghomar          #+#    #+#              #
-#    Updated: 2026/12/25 04:18:38 by morhioui         ###   ########.fr        #
+#    Updated: 2026/12/26 20:57:04 by morhioui         ###   ########.fr        #
 #                                                                              #
 # **************************************************************************** #
 
@@ -33,7 +33,6 @@ SRCS = src/main.c \
 		src/algorithms/sort_medium.c \
 		src/algorithms/sort_complex.c \
 		src/algorithms/sort_adaptive.c \
-		src/utils/utils_func.c
 
 BONUS_SRCS = bonus/main.c \
 		bonus/stack/stack_init_free.c \

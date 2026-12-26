@@ -3,17 +3,16 @@
 /*                                                        :::      ::::::::   */
 /*   push_swap.h                                        :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 07:05:31 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/23 22:20:19 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/26 20:57:00 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef PUSH_SWAP_H
 # define PUSH_SWAP_H
 
-# define GREEN   "\033[32m"
 # include "libft/ft_printf.h"
 # include "libft/libft.h"
 # include <limits.h>
@@ -103,6 +102,4 @@ void				sort_medium(t_stack **stackA, t_stack **stackB,
 t_bench				*bench_init(void);
 void				print_benchmark(t_bench *bench);
 
-// Utils 
-int					ft_sqrt(int nb);
 #endif

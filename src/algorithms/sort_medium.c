@@ -3,14 +3,26 @@
 /*                                                        :::      ::::::::   */
 /*   sort_medium.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/18 18:37:50 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/24 13:13:34 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/26 20:57:11 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "../../push_swap.h"
+
+static int	ft_sqrt(int nb)
+{
+	long	i;
+
+	if (nb <= 0)
+		return (0);
+	i = 1;
+	while (i * i < nb)
+		i++;
+	return ((int)i);
+}
 
 static int	max_pos(t_stack *satck, int size)
 {

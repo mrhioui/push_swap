@@ -6,7 +6,7 @@
 /*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/04 20:36:40 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/25 02:42:22 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/26 18:58:11 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -69,9 +69,9 @@ static int	parse_numbers(char *arg, int **numbers, int *count)
 	if (!new)
 		return (free_nbrs(nbrs), 0);
 	free(*numbers);
+	free_nbrs(nbrs);
 	*numbers = new;
 	*count += size;
-	free_nbrs(nbrs);
 	return (1);
 }
 
@@ -80,7 +80,6 @@ int	parsing(char **av, int ac, int **numbers, t_flags **flags)
 	int	i;
 	int	count;
 
-	*numbers = NULL;
 	*flags = flags_struct();
 	if (!*flags)
 		return (0);
