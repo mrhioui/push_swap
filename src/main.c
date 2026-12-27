@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   main.c                                             :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
+/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/07 04:19:14 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/24 15:35:17 by haghomar         ###   ########.fr       */
+/*   Updated: 2026/12/27 16:07:26 by morhioui         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -15,14 +15,14 @@
 void	check_algo(t_stack **stack_a, t_stack **stack_b, t_bench *bench,
 		t_flags *flags)
 {
-	if (flags->adaptive)
-		sort_adaptive(stack_a, stack_b, bench, flags->bench);
+	if (flags->simple)
+		simple_sort(stack_a, stack_b, bench, flags->bench);
 	else if (flags->complex)
 		sort_complex(stack_a, stack_b, bench, flags->bench);
 	else if (flags->medium)
 		sort_medium(stack_a, stack_b, bench, flags->bench);
 	else
-		simple_sort(stack_a, stack_b, bench, flags->bench);
+		sort_adaptive(stack_a, stack_b, bench, flags->bench);
 }
 
 static void	free_all(int *numbers, t_flags *flags, t_bench *bench,
