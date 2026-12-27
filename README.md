@@ -32,6 +32,7 @@ Pass integers as separate arguments or as a quoted, space-separated list. Both c
 ```sh
 ./push_swap 3 1 2
 ./push_swap "3 1 2"
+./push_swap "3 1 2" 4 0
 ```
 
 Each operation goes to standard output on its own line. With no arguments, the program exits silently. Duplicate values, malformed numbers, values outside the signed 32-bit range, and unknown or repeated flags produce `Error` on standard error.
@@ -115,8 +116,10 @@ For `4 1 3 2 5`, two of the four pairs descend (`4 > 1` and `3 > 2`). The result
 
 ## Resources
 
-- [NIST Dictionary of Algorithms and Data Structures — Selection sort](https://xlinux.nist.gov/dads/HTML/selectionSort.html) explains the repeated minimum search used by the simple strategy.
-- [NIST Dictionary of Algorithms and Data Structures — Radix sort](https://xlinux.nist.gov/dads/HTML/radixsort.html) describes how successive digit passes produce a sorted sequence.
+- [GeegsForGeegs Selection Sort](https://www.geeksforgeeks.org/dsa/selection-sort-algorithm-2/) explains the repeated minimum search used by the simple strategy.
+- [GeegsForGeegs Radix sort](https://www.geeksforgeeks.org/dsa/radix-sort/) describes how successive digit passes produce a sorted sequence.
+- [Radix Sort Algorithm: A Step-by-Step Visualization](https://www.youtube.com/watch?v=M2cCN7Gzl9U) 
+- [Radix Sort Algorithm Introduction in 5 Minutes](https://www.youtube.com/watch?v=XiuSW_mEn7g) 
 - Explore the [sorting implementations](src/algorithms/), [stack operations](src/operations/), and [checker instruction parser](bonus/parsing/read_operations_bonus.c) in this repository.
 
 ### AI usage
