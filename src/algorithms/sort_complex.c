@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_complex.c                                     :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/06 08:24:07 by morhioui          #+#    #+#             */
-/*   Updated: 2026/12/23 15:03:47 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/27 17:34:07 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -58,14 +58,14 @@ void	sort_complex(t_stack **a, t_stack **b, t_bench *bench, int is_bench)
 	int		max_bits;
 	double	disorder;
 
-	if (!a || !*a || !b || *b || stack_is_sorted(*a))
-		return ;
 	disorder = compute_disorder(*a);
 	if (is_bench)
 	{
 		bench->disorder = disorder;
 		bench->stategy = "complex / O(n log n)";
 	}
+	if (!a || !*a || !b || *b || stack_is_sorted(*a))
+		return ;
 	max_bits = get_max_bits(*a);
 	bit = 0;
 	while (bit < max_bits)

@@ -3,10 +3,10 @@
 /*                                                        :::      ::::::::   */
 /*   sort_simple.c                                      :+:      :+:    :+:   */
 /*                                                    +:+ +:+         +:+     */
-/*   By: morhioui <morhioui@student.42.fr>          +#+  +:+       +#+        */
+/*   By: haghomar <haghomar@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/09 01:52:17 by haghomar          #+#    #+#             */
-/*   Updated: 2026/12/25 04:42:02 by morhioui         ###   ########.fr       */
+/*   Updated: 2026/12/27 16:56:54 by haghomar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -98,7 +98,7 @@ void	simple_sort(t_stack **stackA, t_stack **stackB, t_bench *bench,
 		bench->disorder = disorder;
 		bench->stategy = "simple / O(n²)";
 	}
-	if (stack_is_sorted(*stackA))
+	if (!stackA || !*stackA || !stackB || stack_is_sorted(*stackA))
 		return ;
 	size = stack_size(*stackA);
 	while (size > 3)
